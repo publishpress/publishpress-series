@@ -15,8 +15,8 @@
         <label class="screen-reader-text" for="ppseries-series-post-count"><?php esc_html_e('Filter by post count', 'organize-series'); ?></label>
         <select name="series_post_count" id="ppseries-series-post-count">
           <option value="all" <?php selected($series_post_count, 'all'); ?>><?php esc_html_e('All series', 'organize-series'); ?></option>
-          <option value="with-posts" <?php selected($series_post_count, 'with-posts'); ?>><?php esc_html_e('Series with posts', 'organize-series'); ?></option>
-          <option value="empty" <?php selected($series_post_count, 'empty'); ?>><?php esc_html_e('Empty series', 'organize-series'); ?></option>
+          <option value="with-posts" <?php selected($series_post_count, 'with-posts'); ?>><?php esc_html_e('Series with published posts', 'organize-series'); ?></option>
+          <option value="empty" <?php selected($series_post_count, 'empty'); ?>><?php esc_html_e('Series with no published posts', 'organize-series'); ?></option>
         </select>
         <?php submit_button(__('Filter', 'organize-series'), '', 'filter_action', false); ?>
       </div>
