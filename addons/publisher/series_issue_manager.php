@@ -260,12 +260,26 @@ if (!function_exists('series_issue_manager_unpublish')) {
             sort($unpublished);
             update_option('im_unpublished_series', $unpublished);
 
+            // Keep each part as the pending order, so the Publish Series screen lists the posts in series order.
+            // Read them all first: moving a post to pending renumbers the parts of the posts after it.
+            $pending_key = apply_filters('orgseries_pending_part_key', '_pending_series_part', $series_ID);
+            $parts = [];
+        foreach ($posts as $post) {
+            $part = wp_series_part($post, $series_ID);
+            if (is_numeric($part) && (int) $part > 0) {
+                $parts[$post] = (int) $part;
+            }
+        }
+
             // change all published posts in the series to pending
         foreach ($posts as $post) {
             if (!current_user_can('edit_post', $post)) {
                 return;
             }
             if (in_array(get_post_status($post), ppseries_publisher_unpublish_statuses(), true)) {
+                if (isset($parts[$post])) {
+                    update_post_meta($post, $pending_key, $parts[$post]);
+                }
                 wp_update_post(
                     array(
                         'ID' => $post,
@@ -1140,6 +1154,52 @@ class PPS_Publisher_Admin
                                     </div>
                                 </form>
                         </div>
+                            <?php
+                            $unpublish_ids = ppseries_publisher_get_unpublish_ids($series_ID);
+                            if (!is_wp_error($unpublish_ids) && !empty($unpublish_ids)) :
+                                $live_count = count(array_filter($unpublish_ids, static function ($id) {
+                                    return in_array(get_post_status($id), ['publish', 'private', 'future'], true);
+                                }));
+                                if ($live_count > 0) :
+                                    ?>
+                        <div id="pp-series-unpublish-div" class="postbox">
+                                <div class="postbox-header">
+                                    <h2 class="hndle ui-sortable-handle"><?php esc_html_e('Unpublish Series', 'organize-series'); ?>
+                                    </h2>
+                                </div>
+                                <form method="post" action="<?php echo esc_url(admin_url('edit.php?page=manage-issues')); ?>" onsubmit="return window.confirm(<?php echo esc_attr(wp_json_encode(__('Move all published and scheduled posts in this series back to Pending Review?', 'organize-series'))); ?>);">
+                                        <?php ppseries_publisher_nonce_field(); ?>
+                                    <input type="hidden" name="page" value="manage-issues" />
+                                    <input type="hidden" name="action" value="unpublish" />
+                                    <input type="hidden" name="series_ID" value="<?php echo esc_attr($series_ID); ?>" />
+                                    <div class="inside">
+                                        <p>
+                                            <?php
+                                            echo esc_html(
+                                                sprintf(
+                                                    /* translators: %d: number of posts */
+                                                    _n(
+                                                        'Move %d published or scheduled post in this series back to Pending Review. Its series order is kept.',
+                                                        'Move %d published or scheduled posts in this series back to Pending Review. Their series order is kept.',
+                                                        $live_count,
+                                                        'organize-series'
+                                                    ),
+                                                    $live_count
+                                                )
+                                            );
+                                            ?>
+                                        </p>
+                                    </div>
+                                    <div id="major-publishing-actions">
+                                        <div id="publishing-action"><input type="submit" value="<?php esc_attr_e('Unpublish Series', 'organize-series'); ?>" class="button" name="unpublish" /></div>
+                                        <div class="clear"></div>
+                                    </div>
+                                </form>
+                        </div>
+                                    <?php
+                                endif;
+                            endif;
+                            ?>
                         <?php endif; ?>
 
                             <div id="submitdiv" class="postbox">
