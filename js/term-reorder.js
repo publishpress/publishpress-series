@@ -5,6 +5,7 @@ var sortable_terms_table = jQuery( '.wp-list-table tbody' ),
 	term_order_saving    = false;
 
 var term_order_i18n = jQuery.extend( {
+	moveColumn:    '',
 	moveUp:        'Move up',
 	moveDown:      'Move down',
 	moveUpLabel:   'Move up: %s',
@@ -41,7 +42,7 @@ function term_order_rows() {
 
 function term_order_row_name( $row ) {
 	var name = jQuery.trim( $row.find( '.row-title' ).first().text() );
-	return name || jQuery.trim( $row.find( 'td.column-name, td.name' ).first().text() );
+	return name || jQuery.trim( $row.find( '.column-name, .name' ).filter( 'td, th' ).first().text() );
 }
 
 function term_order_refresh_buttons() {
@@ -74,9 +75,13 @@ function term_order_add_buttons() {
 		}
 
 		name  = term_order_row_name( $row );
-		$cell = $row.find( 'td.column-name, td.column-primary' ).first();
-		if ( ! $cell.length ) {
+		// WordPress renders the primary (Name) cell as a <th>, so match both cell types.
+		$cell = term_order_i18n.moveColumn ? $row.find( 'td.column-' + term_order_i18n.moveColumn ).first() : $row.find( '.column-name, .column-primary' ).filter( 'td, th' ).first();
+		if ( ! $cell.length && ! term_order_i18n.moveColumn ) {
 			$cell = $row.children( 'td' ).first();
+		}
+		if ( ! $cell.length ) {
+			return;
 		}
 
 		$wrap = jQuery( '<div class="pp-series-term-move-buttons"></div>' );
@@ -89,7 +94,7 @@ function term_order_add_buttons() {
 			.attr( 'aria-label', term_order_format( term_order_i18n.moveDownLabel, name ) )
 			.appendTo( $wrap );
 
-		// Place after row actions so the buttons stay visible.
+		// Series uses its dedicated Move column; Series Categories keep row actions placement.
 		var $actions = $cell.children( '.row-actions' ).first();
 		if ( $actions.length ) {
 			$wrap.insertAfter( $actions );
@@ -143,7 +148,9 @@ function term_order_save( $item, announcement ) {
 		action: 'pp_series_reordering_terms',
 		terms: terms,
 		nonce: term_order_i18n.nonce,
-		tax:    taxonomy
+		tax:    taxonomy,
+		paged:  parseInt( jQuery( 'input[name="paged"]' ).first().val(), 10 ) || 1,
+		search: jQuery( 'input[name="s"]' ).first().val() || ''
 	} )
 		.done( function ( response ) {
 			term_order_update_callback( response, announcement );
@@ -253,12 +260,12 @@ function term_order_update_callback( response, announcement ) {
 
 	if ( response && response.status === 'success' ) {
 		jQuery( '.pp-series-term-order-notice' ).remove();
-		// The server renumbers the rows in page order; keep the Order column (read by Quick Edit) in step.
-		var position = 0;
+		// Keep the Order column (read by Quick Edit) in step with the orders the server saved.
+		var orders = response.orders || {};
 		term_order_rows().each( function () {
-			if ( jQuery( this ).attr( 'id' ) ) {
-				position++;
-				jQuery( this ).find( '.pp-series-term-order' ).attr( 'data-order', position ).removeData( 'order' ).text( position );
+			var term_id = String( jQuery( this ).attr( 'id' ) || '' ).replace( /\D/g, '' );
+			if ( term_id && typeof orders[ term_id ] !== 'undefined' ) {
+				jQuery( this ).find( '.pp-series-term-order' ).attr( 'data-order', orders[ term_id ] ).removeData( 'order' ).text( orders[ term_id ] );
 			}
 		} );
 		term_order_speak( ( announcement ? announcement + ' ' : '' ) + term_order_i18n.saved );
