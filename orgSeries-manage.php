@@ -488,14 +488,25 @@ function ajax_pp_series_reordering_terms()
 
     $ordered_ids = pp_series_reorder_full_list($tax->name, $terms, $paged, $search);
 
+    // Only write the terms whose order changes: a move usually touches two rows, not the whole taxonomy.
+    global $wpdb;
+    $current_orders = array_map('intval', wp_list_pluck($wpdb->get_results($wpdb->prepare(
+        "SELECT t.term_id, t.term_order FROM {$wpdb->terms} AS t
+        INNER JOIN {$wpdb->term_taxonomy} AS tt ON t.term_id = tt.term_id
+        WHERE tt.taxonomy = %s",
+        $tax->name
+    ), OBJECT_K), 'term_order'));
+
     $return_data->orders = [];
     foreach ($ordered_ids as $key => $term_id) {
-        ppseries_set_term_order((int) $term_id, $key + 1);
+        $new_order = $key + 1;
+        if (!isset($current_orders[$term_id]) || $current_orders[$term_id] !== $new_order) {
+            ppseries_set_term_order((int) $term_id, $new_order);
+        }
         if (in_array($term_id, $terms, true)) {
-            $return_data->orders[$term_id] = $key + 1;
+            $return_data->orders[$term_id] = $new_order;
         }
     }
-    clean_term_cache($ordered_ids, $tax->name);
 
     die(wp_json_encode($return_data));
 }
