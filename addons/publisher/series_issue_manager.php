@@ -264,12 +264,12 @@ if (!function_exists('series_issue_manager_unpublish')) {
             // Read them all first: moving a post to pending renumbers the parts of the posts after it.
             $pending_key = apply_filters('orgseries_pending_part_key', '_pending_series_part', $series_ID);
             $parts = [];
-            foreach ($posts as $post) {
-                $part = wp_series_part($post, $series_ID);
-                if (is_numeric($part) && (int) $part > 0) {
-                    $parts[$post] = (int) $part;
-                }
+        foreach ($posts as $post) {
+            $part = wp_series_part($post, $series_ID);
+            if (is_numeric($part) && (int) $part > 0) {
+                $parts[$post] = (int) $part;
             }
+        }
 
             // change all published posts in the series to pending
         foreach ($posts as $post) {
@@ -1127,21 +1127,21 @@ class PPS_Publisher_Admin
                                     </div>
                                 </form>
                         </div>
-                        <?php
-                        $unpublish_ids = ppseries_publisher_get_unpublish_ids($series_ID);
-                        if (!is_wp_error($unpublish_ids) && !empty($unpublish_ids)) :
-                            $live_count = count(array_filter($unpublish_ids, static function ($id) {
-                                return in_array(get_post_status($id), ['publish', 'private', 'future'], true);
-                            }));
-                            if ($live_count > 0) :
-                        ?>
+                            <?php
+                            $unpublish_ids = ppseries_publisher_get_unpublish_ids($series_ID);
+                            if (!is_wp_error($unpublish_ids) && !empty($unpublish_ids)) :
+                                $live_count = count(array_filter($unpublish_ids, static function ($id) {
+                                    return in_array(get_post_status($id), ['publish', 'private', 'future'], true);
+                                }));
+                                if ($live_count > 0) :
+                                    ?>
                         <div id="pp-series-unpublish-div" class="postbox">
                                 <div class="postbox-header">
                                     <h2 class="hndle ui-sortable-handle"><?php esc_html_e('Unpublish Series', 'organize-series'); ?>
                                     </h2>
                                 </div>
                                 <form method="post" action="<?php echo esc_url(admin_url('edit.php?page=manage-issues')); ?>" onsubmit="return window.confirm(<?php echo esc_attr(wp_json_encode(__('Move all published and scheduled posts in this series back to Pending Review?', 'organize-series'))); ?>);">
-                                    <?php ppseries_publisher_nonce_field(); ?>
+                                        <?php ppseries_publisher_nonce_field(); ?>
                                     <input type="hidden" name="page" value="manage-issues" />
                                     <input type="hidden" name="action" value="unpublish" />
                                     <input type="hidden" name="series_ID" value="<?php echo esc_attr($series_ID); ?>" />
@@ -1169,10 +1169,10 @@ class PPS_Publisher_Admin
                                     </div>
                                 </form>
                         </div>
-                        <?php
+                                    <?php
+                                endif;
                             endif;
-                        endif;
-                        ?>
+                            ?>
                         <?php endif; ?>
 
                             <div id="submitdiv" class="postbox">
