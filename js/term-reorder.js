@@ -5,6 +5,7 @@ var sortable_terms_table = jQuery( '.wp-list-table tbody' ),
 	term_order_saving    = false;
 
 var term_order_i18n = jQuery.extend( {
+	moveColumn:    '',
 	moveUp:        'Move up',
 	moveDown:      'Move down',
 	moveUpLabel:   'Move up: %s',
@@ -41,7 +42,7 @@ function term_order_rows() {
 
 function term_order_row_name( $row ) {
 	var name = jQuery.trim( $row.find( '.row-title' ).first().text() );
-	return name || jQuery.trim( $row.find( 'td.column-name, td.name' ).first().text() );
+	return name || jQuery.trim( $row.find( '.column-name, .name' ).filter( 'td, th' ).first().text() );
 }
 
 function term_order_refresh_buttons() {
@@ -74,9 +75,13 @@ function term_order_add_buttons() {
 		}
 
 		name  = term_order_row_name( $row );
-		$cell = $row.find( 'td.column-name, td.column-primary' ).first();
-		if ( ! $cell.length ) {
+		// WordPress renders the primary (Name) cell as a <th>, so match both cell types.
+		$cell = term_order_i18n.moveColumn ? $row.find( 'td.column-' + term_order_i18n.moveColumn ).first() : $row.find( '.column-name, .column-primary' ).filter( 'td, th' ).first();
+		if ( ! $cell.length && ! term_order_i18n.moveColumn ) {
 			$cell = $row.children( 'td' ).first();
+		}
+		if ( ! $cell.length ) {
+			return;
 		}
 
 		$wrap = jQuery( '<div class="pp-series-term-move-buttons"></div>' );
@@ -89,7 +94,7 @@ function term_order_add_buttons() {
 			.attr( 'aria-label', term_order_format( term_order_i18n.moveDownLabel, name ) )
 			.appendTo( $wrap );
 
-		// Place after row actions so the buttons stay visible.
+		// Series uses its dedicated Move column; Series Categories keep row actions placement.
 		var $actions = $cell.children( '.row-actions' ).first();
 		if ( $actions.length ) {
 			$wrap.insertAfter( $actions );
