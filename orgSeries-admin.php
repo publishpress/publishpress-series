@@ -142,6 +142,8 @@ function ppseries_get_metabox_series_page($search = '', $page = 0)
         'order'      => $order,
         'number'     => 21,
         'offset'     => $page * 20,
+        // pp_series_terms_clauses() forces ORDER BY term_order in admin unless told not to.
+        'ignore_term_order' => ('name' === $orderby),
     ]);
 
     if (is_wp_error($terms)) {
