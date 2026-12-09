@@ -123,6 +123,30 @@ class License
     }
 
     /**
+     * Same request shape as Hub. The WordPress user agent is what Cloudflare challenges.
+     *
+     * @return string
+     */
+    protected function requestUserAgent()
+    {
+        $version = '';
+
+        if (isset($this->container['PLUGIN_VERSION'])) {
+            $version = (string) $this->container['PLUGIN_VERSION'];
+        }
+
+        if ($version === '' && defined('PUBLISHPRESS_WORDPRESS_EDD_LICENSE_VERSION')) {
+            $version = PUBLISHPRESS_WORDPRESS_EDD_LICENSE_VERSION;
+        }
+
+        if ($version === '') {
+            $version = '0';
+        }
+
+        return sprintf('PublishPress-EDD-License/%s; %s', $version, $this->getHomeUrl());
+    }
+
+    /**
      * @param string $url
      * @param array $body
      *
@@ -130,12 +154,28 @@ class License
      */
     protected function makeRequest($url, $body)
     {
+        $homeUrl = (string) $this->getHomeUrl();
+        $userAgent = $this->requestUserAgent();
+
         return wp_remote_post(
             $url,
             [
-                'timeout'   => 30,
-                'sslverify' => true,
-                'body'      => $body
+                'timeout'    => 30,
+                'sslverify'  => true,
+                'user-agent' => $userAgent,
+                'headers'    => [
+                    'User-Agent'      => $userAgent,
+                    'Accept'          => 'application/json, text/plain, */*',
+                    'Accept-Language' => 'en-US,en;q=0.9',
+                    'Accept-Encoding' => 'gzip, deflate',
+                    'Content-Type'    => 'application/x-www-form-urlencoded',
+                    'Connection'      => 'keep-alive',
+                    'Referer'         => $homeUrl,
+                    'Origin'          => $homeUrl,
+                    'Cache-Control'   => 'no-cache',
+                    'Pragma'          => 'no-cache',
+                ],
+                'body'       => $body,
             ]
         );
     }
@@ -164,6 +204,121 @@ class License
     protected function getResponseCode($response)
     {
         return wp_remote_retrieve_response_code($response);
+    }
+
+    /**
+     * @param mixed $response
+     * @return string
+     */
+    protected function cloudflareRayId($response)
+    {
+        $rayId = (string) wp_remote_retrieve_header($response, 'cf-ray');
+
+        if ($rayId !== '') {
+            return $rayId;
+        }
+
+        $body = (string) wp_remote_retrieve_body($response);
+
+        if (preg_match('/Ray ID:?\s*(?:<[^>]+>)?\s*([A-Za-z0-9-]+)/i', $body, $matches)) {
+            return $matches[1];
+        }
+
+        return '';
+    }
+
+    /**
+     * A challenge has the cf-mitigated header, or the Cloudflare interstitial HTML.
+     * A proxied HTTP 403 from the site still has a Ray ID and is not a challenge.
+     *
+     * @param mixed $response
+     * @return bool
+     */
+    protected function isCloudflareChallenge($response)
+    {
+        $mitigated = strtolower((string) wp_remote_retrieve_header($response, 'cf-mitigated'));
+
+        if (strpos($mitigated, 'challenge') !== false) {
+            return true;
+        }
+
+        $body = (string) wp_remote_retrieve_body($response);
+
+        return stripos($body, 'Just a moment') !== false
+            || stripos($body, 'cf-browser-verification') !== false
+            || stripos($body, 'Attention Required! | Cloudflare') !== false;
+    }
+
+    /**
+     * @param mixed $response
+     * @return string Empty when the response is not a challenge.
+     */
+    protected function cloudflareChallengeMessage($response)
+    {
+        if (! $this->isCloudflareChallenge($response)) {
+            return '';
+        }
+
+        $rayId = $this->cloudflareRayId($response);
+
+        if ($rayId === '') {
+            return __(
+                'The license server returned a Cloudflare challenge.',
+                'wp-edd-license-integration'
+            );
+        }
+
+        return sprintf(
+            /* translators: %s: Cloudflare Ray ID */
+            __('The license server returned a Cloudflare challenge. Ray ID: %s', 'wp-edd-license-integration'),
+            $rayId
+        );
+    }
+
+    /**
+     * Challenge text, or the site HTTP 403 text. Other status codes stay empty.
+     *
+     * @param mixed $response
+     * @param int $responseCode
+     * @return string
+     */
+    protected function httpErrorMessage($response, $responseCode)
+    {
+        $challengeMessage = $this->cloudflareChallengeMessage($response);
+
+        if ($challengeMessage !== '') {
+            return $challengeMessage;
+        }
+
+        if ($responseCode === 403) {
+            return $this->siteForbiddenMessage($response);
+        }
+
+        return '';
+    }
+
+    /**
+     * HTTP 403 from the site, after a Cloudflare challenge was ruled out.
+     *
+     * @param mixed $response
+     * @return string
+     */
+    protected function siteForbiddenMessage($response)
+    {
+        $rayId = $this->cloudflareRayId($response);
+
+        if ($rayId === '') {
+            return __(
+                'The license server returned HTTP 403.',
+                'wp-edd-license-integration'
+            );
+        }
+
+        return sprintf(
+            /* translators: %s: Cloudflare Ray ID */
+            __('The license server returned HTTP 403. Ray ID: %s', 'wp-edd-license-integration'),
+            $rayId
+        );
     }
 
     /**
@@ -208,6 +363,14 @@ class License
 
             $responseCode = $this->getResponseCode($response);
             if (200 !== (int)$responseCode) {
+                $httpErrorMessage = $this->httpErrorMessage($response, (int)$responseCode);
+
+                if (is_string($httpErrorMessage) && $httpErrorMessage !== '') {
+                    $this->logError('[PublishPress WordPressEDDLicense] ' . $httpErrorMessage);
+
+                    return $httpErrorMessage;
+                }
+
                 throw new InvalidRequest(
                     sprintf(
                         'Request returned response code %d',
@@ -288,6 +451,14 @@ class License
 
             $responseCode = $this->getResponseCode($response);
             if (200 !== (int)$responseCode) {
+                $httpErrorMessage = $this->httpErrorMessage($response, (int)$responseCode);
+
+                if (is_string($httpErrorMessage) && $httpErrorMessage !== '') {
+                    $this->logError('[PublishPress WordPressEDDLicense] ' . $httpErrorMessage);
+
+                    return $httpErrorMessage;
+                }
+
                 throw new InvalidRequest(
                     sprintf(
                         'Request returned response code %d',
