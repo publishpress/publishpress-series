@@ -328,16 +328,16 @@
         },
         {
             "name": "publishpress/wordpress-edd-license",
-            "version": "3.0.6",
+            "version": "3.0.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/publishpress/library-wordpress-edd-license.git",
-                "reference": "458d118df7d319b42212e26a51a93245a18b7671"
+                "reference": "0d46b27a130817899de878b2c84fbba69fd533c0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/publishpress/library-wordpress-edd-license/zipball/458d118df7d319b42212e26a51a93245a18b7671",
-                "reference": "458d118df7d319b42212e26a51a93245a18b7671",
+                "url": "https://api.github.com/repos/publishpress/library-wordpress-edd-license/zipball/0d46b27a130817899de878b2c84fbba69fd533c0",
+                "reference": "0d46b27a130817899de878b2c84fbba69fd533c0",
                 "shasum": ""
             },
             "require": {
@@ -394,9 +394,9 @@
             ],
             "support": {
                 "issues": "https://github.com/publishpress/library-wordpress-edd-license/issues",
-                "source": "https://github.com/publishpress/library-wordpress-edd-license/tree/3.0.6"
+                "source": "https://github.com/publishpress/library-wordpress-edd-license/tree/3.0.7"
             },
-            "time": "2026-05-13T14:49:36+00:00"
+            "time": "2026-12-09T02:12:32+00:00"
         },
         {
             "name": "publishpress/wordpress-reviews",
@@ -548,5 +548,5 @@
         "php": ">=7.4.0"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.9.0"
 }

@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-04-24T07:56:49+00:00\n"
-"PO-Revision-Date: 2026-11-12 15:44+0000\n"
+"PO-Revision-Date: 2026-12-09 15:50+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: organize-series\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
@@ -41,7 +41,7 @@ msgstr ""
 
 #: orgSeries.php:7
 #: includes-core/Mcp/bootstrap.php:15
-#: orgSeries-admin.php:190
+#: orgSeries-admin.php:278
 #. Author of the plugin
 msgid "PublishPress"
 msgstr "PublishPress"
@@ -52,8 +52,8 @@ msgid "https://publishpress.com/"
 msgstr "https://publishpress.com/"
 
 #: addons/grouping/legacy-includes.php:306
-#: addons/grouping/legacy-includes.php:868
 #: addons/grouping/legacy-includes.php:869
+#: addons/grouping/legacy-includes.php:870
 msgid "Search Series Categories"
 msgstr "ค้นหาหมวดหมู่ซีรีส์"
 
@@ -62,7 +62,7 @@ msgid "Popular Series Categories"
 msgstr "หมวดหมู่ซีรีส์ยอดนิยม"
 
 #: addons/grouping/legacy-includes.php:308
-#: addons/grouping/legacy-includes.php:865
+#: addons/grouping/legacy-includes.php:866
 msgid "All Series Categories"
 msgstr "หมวดหมู่ซีรีส์ทั้งหมด"
 
@@ -83,38 +83,39 @@ msgid "New Series Category"
 msgstr "หมวดหมู่ซีรีส์ใหม่"
 
 #: addons/grouping/legacy-includes.php:313
-#: addons/grouping/legacy-includes.php:589
-#: addons/grouping/legacy-includes.php:675
-#: addons/grouping/legacy-includes.php:791
-#: addons/grouping/legacy-includes.php:834
-#: addons/grouping/legacy-includes.php:856
-#: addons/grouping/legacy-includes.php:873
-#: addons/grouping/legacy-includes.php:919
+#: addons/grouping/legacy-includes.php:590
+#: addons/grouping/legacy-includes.php:676
+#: addons/grouping/legacy-includes.php:792
+#: addons/grouping/legacy-includes.php:835
+#: addons/grouping/legacy-includes.php:857
+#: addons/grouping/legacy-includes.php:874
+#: addons/grouping/legacy-includes.php:920
 #: assets/js/publishpress-series-blocks.js:183
 msgid "Series Categories"
 msgstr "หมวดหมู่ซีรีส์"
 
-#: addons/grouping/legacy-includes.php:681
+#: addons/grouping/legacy-includes.php:682
 msgid ""
 "Delete all \"Series Categories\" data from the database when deleting the "
 "plugin."
 msgstr "ลบข้อมูล \"หมวดหมู่ชุด\" ทั้งหมดจากฐานข้อมูลเมื่อทำการลบปลั๊กอิน."
 
-#: addons/grouping/legacy-includes.php:746
+#: addons/grouping/legacy-includes.php:747
 msgid "View all Series Categories"
 msgstr "ดูหมวดหมู่ซีรี่ส์ทั้งหมด"
 
-#: addons/grouping/legacy-includes.php:764
+#: addons/grouping/legacy-includes.php:765
 msgid "Filter by Series Category"
 msgstr "กรองตามหมวดหมู่ซีรี่ส์"
 
-#: addons/grouping/legacy-includes.php:766
+#: addons/grouping/legacy-includes.php:767
 #: addons/publisher/series-part-post-table.php:396
 #: addons/publisher/series-publish-post-table.php:196
+#: addons/publisher/series_im_admin_main.php:21
 msgid "Filter"
 msgstr "กรอง"
 
-#: addons/grouping/legacy-includes.php:834
+#: addons/grouping/legacy-includes.php:835
 msgid "Click to toggle"
 msgstr "คลิกเพื่อสลับ"
 
@@ -149,8 +150,8 @@ msgstr "ส่วน %1$s ของ %2$s"
 
 #: addons/post-details/classes/SeriesPostDetailsRenderer.php:505
 #: addons/post-details/includes/class-utilities.php:325
-#: addons/post-navigation/includes/class-utilities.php:210
-#: includes-core/class-blocks.php:843
+#: addons/post-navigation/includes/class-utilities.php:191
+#: includes-core/class-blocks.php:796
 msgid "Sample Series"
 msgstr "ชุดตัวอย่าง"
 
@@ -178,7 +179,7 @@ msgstr "คำอธิบายชุดตัวอย่าง."
 #: addons/post-details/includes/class-admin-ui.php:30
 #: inc/settings/tab-post-details.php:44
 #: includes-core/class-blocks.php:155
-#: orgSeries-utility.php:402
+#: orgSeries-utility.php:390
 #: assets/js/publishpress-series-blocks.js:37
 msgid "Post Details"
 msgstr "รายละเอียดโพสต์"
@@ -340,7 +341,7 @@ msgstr "เลือกตำแหน่งในการแสดงกล่
 #: addons/post-details/includes/class-fields.php:132
 #: inc/settings/tab-post-details.php:90
 #: inc/settings/tab-post-details.php:92
-#: includes-core/Mcp/Settings.php:104
+#: includes-core/Mcp/Settings.php:109
 msgid "Hide on archive screens"
 msgstr "ซ่อนในหน้าสำหรับเก็บข้อมูล"
 
@@ -515,7 +516,7 @@ msgstr "รายละเอียดโพสต์ซีรีส์"
 
 #: addons/post-details/includes/class-post-type.php:28
 #: addons/post-navigation/includes/class-post-type.php:28
-#: orgSeries-admin.php:417
+#: orgSeries-admin.php:525
 #: orgSeries-setup.php:233
 msgid "Add New"
 msgstr "เพิ่มใหม่"
@@ -557,7 +558,7 @@ msgid "Create a series to preview the post details."
 msgstr "สร้างชุดเพื่อดูตัวอย่างรายละเอียดโพสต์"
 
 #: addons/post-details/includes/class-utilities.php:361
-#: includes-core/class-blocks.php:878
+#: includes-core/class-blocks.php:831
 #. translators: %d: Sample post number.
 #, php-format
 msgid "Sample Series Post %d"
@@ -973,12 +974,15 @@ msgid "Title"
 msgstr "ชื่อเรื่อง"
 
 #: addons/post-list-box/classes/PostListBoxFields.php:562
-#: addons/publisher/series_im_admin_main.php:10
-#: addons/publisher/series_issue_manager.php:1120
-#: addons/publisher/series_issue_manager.php:1190
-#: orgSeries-admin.php:372
-#: orgSeries-manage.php:337
-#: orgSeries-manage.php:347
+#: addons/publisher/series_im_admin_main.php:30
+#: addons/publisher/series_im_admin_main.php:42
+#: addons/publisher/series_issue_manager.php:1246
+#: addons/publisher/series_issue_manager.php:1316
+#: orgSeries-admin.php:123
+#: orgSeries-admin.php:460
+#: orgSeries-manage.php:368
+#: orgSeries-manage.php:378
+#. translators: %1$s: Series name.
 msgid "Series Order"
 msgstr "ลำดับซีรีส์"
 
@@ -987,21 +991,21 @@ msgid "Choose the field used to sort posts"
 msgstr "เลือกฟิลด์ที่ใช้ในการจัดเรียงโพสต์"
 
 #: addons/post-list-box/classes/PostListBoxFields.php:570
-#: orgSeries-manage.php:62
-#: orgSeries-manage.php:141
-#: orgSeries-manage.php:371
+#: orgSeries-manage.php:76
+#: orgSeries-manage.php:156
+#: orgSeries-manage.php:402
 msgid "Order"
 msgstr "ลำดับ"
 
 #: addons/post-list-box/classes/PostListBoxFields.php:574
 #: inc/settings/tab-legacy.php:122
-#: orgSeries-widgets.php:350
+#: orgSeries-widgets.php:351
 msgid "Ascending"
 msgstr "เพิ่มขึ้น"
 
 #: addons/post-list-box/classes/PostListBoxFields.php:575
 #: inc/settings/tab-legacy.php:123
-#: orgSeries-widgets.php:349
+#: orgSeries-widgets.php:350
 msgid "Descending"
 msgstr "ลดลง"
 
@@ -1113,7 +1117,7 @@ msgstr "โพสต์รายการกล่อง shortcode"
 #: addons/post-list-box/includes/class-post-type.php:27
 #: inc/settings/tab-post-list-box.php:44
 #: includes-core/class-blocks.php:148
-#: orgSeries-utility.php:401
+#: orgSeries-utility.php:389
 #: assets/js/publishpress-series-blocks.js:30
 msgid "Post List Boxes"
 msgstr "กล่องรายการโพสต์"
@@ -1220,7 +1224,7 @@ msgstr "กล่องรายการโพสต์"
 
 #: addons/post-list-box/includes/class-admin-ui.php:709
 #: addons/post-navigation/includes/class-admin-ui.php:419
-#: orgSeries-manage.php:409
+#: orgSeries-manage.php:440
 msgid "Select Image"
 msgstr "เลือกภาพ"
 
@@ -1386,7 +1390,7 @@ msgstr "การนำทางซ่อน (ชุดนี้มีเพี�
 #: addons/post-navigation/classes/PostNavigationRenderer.php:475
 #: addons/post-navigation/classes/PostNavigationRenderer.php:527
 #: addons/post-navigation/classes/PostNavigationRenderer.php:581
-#: addons/post-navigation/includes/class-utilities.php:85
+#: addons/post-navigation/includes/class-utilities.php:66
 msgid "Series Home"
 msgstr "หน้าหลักของชุด"
 
@@ -1394,7 +1398,7 @@ msgstr "หน้าหลักของชุด"
 #: addons/post-navigation/classes/PostNavigationRenderer.php:501
 #: addons/post-navigation/includes/class-fields.php:145
 #: addons/post-navigation/includes/class-fields.php:166
-#: addons/post-navigation/includes/class-utilities.php:63
+#: addons/post-navigation/includes/class-utilities.php:44
 msgid "Previous"
 msgstr "ก่อนหน้า"
 
@@ -1402,7 +1406,7 @@ msgstr "ก่อนหน้า"
 #: addons/post-navigation/classes/PostNavigationRenderer.php:555
 #: addons/post-navigation/includes/class-fields.php:260
 #: addons/post-navigation/includes/class-fields.php:281
-#: addons/post-navigation/includes/class-utilities.php:74
+#: addons/post-navigation/includes/class-utilities.php:55
 msgid "Next"
 msgstr "ถัดไป"
 
@@ -1425,7 +1429,7 @@ msgstr "โพสต์แรกในซีรี่ส์:"
 #: addons/post-navigation/includes/class-admin-ui.php:30
 #: inc/settings/tab-post-navigation.php:44
 #: includes-core/class-blocks.php:162
-#: orgSeries-utility.php:403
+#: orgSeries-utility.php:391
 #: assets/js/publishpress-series-blocks.js:44
 msgid "Post Navigation"
 msgstr "การนำทางโพสต์"
@@ -1910,7 +1914,7 @@ msgstr "สร้างซีรีส์เพื่อดูตัวอย่
 msgid "Create posts in a series to preview the navigation."
 msgstr "สร้างโพสต์ในซีรีส์เพื่อดูตัวอย่างการนำทาง."
 
-#: addons/post-navigation/includes/class-utilities.php:212
+#: addons/post-navigation/includes/class-utilities.php:193
 msgid "Sample series for preview purposes"
 msgstr "ตัวอย่างซีรีส์สำหรับวัตถุประสงค์ในการดูตัวอย่าง"
 
@@ -2022,58 +2026,93 @@ msgid "All Categories"
 msgstr "หมวดหมู่ทั้งหมด"
 
 #: addons/publisher/series_im_admin_main.php:4
-#: addons/publisher/series_issue_manager.php:895
+#: addons/publisher/series_issue_manager.php:948
 #: inc/settings/settings-validation.php:96
 msgid "Manage Series"
 msgstr "จัดการชุด"
 
-#: addons/publisher/series_im_admin_main.php:9
-#: orgSeries-admin.php:431
+#: addons/publisher/series_im_admin_main.php:10
+#: addons/publisher/series_im_admin_main.php:12
+#: inc/settings/settings-validation.php:89
+#: orgSeries-setup.php:286
+msgid "Search Series"
+msgstr "ค้นหาซีรีส์"
+
+#: addons/publisher/series_im_admin_main.php:15
+msgid "Filter by post count"
+msgstr "กรองตามจำนวนโพสต์"
+
+#: addons/publisher/series_im_admin_main.php:17
+msgid "All series"
+msgstr "ซีรีส์ทั้งหมด"
+
+#: addons/publisher/series_im_admin_main.php:18
+msgid "Series with published posts"
+msgstr "ซีรีส์ที่มีโพสต์เผยแพร่แล้ว"
+
+#: addons/publisher/series_im_admin_main.php:19
+msgid "Series with no published posts"
+msgstr "ซีรีส์ที่ไม่มีโพสต์เผยแพร่"
+
+#: addons/publisher/series_im_admin_main.php:29
+#: orgSeries-admin.php:539
 #: assets/js/publishpress-series-blocks.js:138
 msgid "Series"
 msgstr "ชุด"
 
-#: addons/publisher/series_im_admin_main.php:12
-#: addons/publisher/series_issue_manager.php:1063
-#: addons/publisher/series_issue_manager.php:1110
+#: addons/publisher/series_im_admin_main.php:32
+#: addons/publisher/series_im_admin_main.php:46
+#: addons/publisher/series_issue_manager.php:1143
+#: addons/publisher/series_issue_manager.php:1190
 msgid "Publish Series"
 msgstr "เผยแพร่ชุด"
 
-#: addons/publisher/series_im_admin_main.php:14
+#: addons/publisher/series_im_admin_main.php:34
+#: addons/publisher/series_im_admin_main.php:50
 msgid "Front View"
 msgstr "มุมมองด้านหน้า"
 
-#: addons/publisher/series_im_admin_main.php:21
+#: addons/publisher/series_im_admin_main.php:41
 #. translators: %1$s: Series name.
 #, php-format
 msgid "Edit the status of %1$s"
 msgstr "แก้ไขสถานะของ %1$s"
 
-#: addons/publisher/series_im_admin_main.php:23
+#: addons/publisher/series_im_admin_main.php:41
+#. translators: %1$s: Series name.
+msgid "Show more details"
+msgstr "แสดงรายละเอียดเพิ่มเติม"
+
+#: addons/publisher/series_im_admin_main.php:43
 msgid "Series order"
 msgstr "ลำดับซีรีส์"
 
-#: addons/publisher/series_im_admin_main.php:27
+#: addons/publisher/series_im_admin_main.php:47
 msgid "Publish or schedule posts"
 msgstr "เผยแพร่หรือกำหนดเวลาบทความ"
 
-#: addons/publisher/series_im_admin_main.php:31
+#: addons/publisher/series_im_admin_main.php:51
 msgid "View series in frontend"
 msgstr "ดูซีรีส์ในหน้าสำหรับผู้ใช้"
 
-#: addons/publisher/series_im_admin_main.php:40
+#: addons/publisher/series_im_admin_main.php:62
+#: orgSeries-admin.php:119
+msgid "No series found."
+msgstr "ไม่พบ series."
+
+#: addons/publisher/series_im_admin_main.php:64
 msgid "You have no series available."
 msgstr "คุณไม่มีซีรีส์ที่พร้อมใช้งาน."
 
-#: addons/publisher/series_im_admin_main.php:40
+#: addons/publisher/series_im_admin_main.php:64
 msgid "Add new Series."
 msgstr "เพิ่มซีรีส์ใหม่."
 
-#: addons/publisher/series_issue_manager.php:344
+#: addons/publisher/series_issue_manager.php:395
 msgid "Create as unpublished:"
 msgstr "สร้างเป็นที่ยังไม่เผยแพร่:"
 
-#: addons/publisher/series_issue_manager.php:347
+#: addons/publisher/series_issue_manager.php:398
 msgid ""
 "When checked, all posts you assign to this series will remain unpublished "
 "until you publish the entire series."
@@ -2082,176 +2121,206 @@ msgstr ""
 "โพสต์ทั้งหมดที่คุณกำหนดให้กับชุดนี้จะยังไม่เผยแพร่จนกว่าคุณจะเผยแพร่ชุดทั้งห"
 "มด."
 
-#: addons/publisher/series_issue_manager.php:427
+#: addons/publisher/series_issue_manager.php:478
 msgid "The posts in your series were successfully unpublished."
 msgstr "บทความในซีรีส์ของคุณถูกยกเลิกการเผยแพร่เรียบร้อยแล้ว."
 
-#: addons/publisher/series_issue_manager.php:436
-#: addons/publisher/series_issue_manager.php:647
+#: addons/publisher/series_issue_manager.php:487
+#: addons/publisher/series_issue_manager.php:698
 msgid "Congratulations. Your series order was updated successfully."
 msgstr "ขอแสดงความยินดี ซีรีส์ของคุณได้รับการอัปเดตเรียบร้อยแล้ว."
 
-#: addons/publisher/series_issue_manager.php:444
-#: addons/publisher/series_issue_manager.php:462
+#: addons/publisher/series_issue_manager.php:495
+#: addons/publisher/series_issue_manager.php:513
 msgid "Congratulations. Your posts were published successfully."
 msgstr "ขอแสดงความยินดี บทความของคุณได้รับการเผยแพร่เรียบร้อยแล้ว."
 
-#: addons/publisher/series_issue_manager.php:453
+#: addons/publisher/series_issue_manager.php:504
 msgid "Post moved to the Trash."
 msgstr "บทความถูกย้ายไปที่ถังขยะ."
 
-#: addons/publisher/series_issue_manager.php:470
+#: addons/publisher/series_issue_manager.php:521
 msgid "Congratulations. Your posts were scheduled successfully."
 msgstr "ขอแสดงความยินดี บทความของคุณได้รับการกำหนดเวลาเรียบร้อยแล้ว."
 
-#: addons/publisher/series_issue_manager.php:514
+#: addons/publisher/series_issue_manager.php:565
 msgid "Published"
 msgstr "เผยแพร่แล้ว"
 
-#: addons/publisher/series_issue_manager.php:517
+#: addons/publisher/series_issue_manager.php:568
 msgid "Scheduled"
 msgstr "กำหนดการ"
 
-#: addons/publisher/series_issue_manager.php:520
+#: addons/publisher/series_issue_manager.php:571
 msgid "Last Modified"
 msgstr "แก้ไขล่าสุด"
 
-#: addons/publisher/series_issue_manager.php:538
+#: addons/publisher/series_issue_manager.php:589
 #. translators: 1: Post date, 2: Post time.
 #, php-format
 msgid "%1$s at %2$s"
 msgstr "%1$s ที่ %2$s"
 
-#: addons/publisher/series_issue_manager.php:569
+#: addons/publisher/series_issue_manager.php:620
 msgid "Sorry, you are not allowed to perform this action."
 msgstr "ขออภัย คุณไม่ได้รับอนุญาตให้ดำเนินการนี้."
 
-#: addons/publisher/series_issue_manager.php:894
+#: addons/publisher/series_issue_manager.php:947
 msgid "Manage Series Issues"
 msgstr "จัดการปัญหาซีรีส์"
 
-#: addons/publisher/series_issue_manager.php:913
-#: orgSeries-manage.php:117
+#: addons/publisher/series_issue_manager.php:966
+#: orgSeries-manage.php:132
 msgid "Move up"
 msgstr "เลื่อนขึ้น"
 
-#: addons/publisher/series_issue_manager.php:914
-#: orgSeries-manage.php:118
+#: addons/publisher/series_issue_manager.php:967
+#: orgSeries-manage.php:133
 msgid "Move down"
 msgstr "เลื่อนลง"
 
-#: addons/publisher/series_issue_manager.php:916
-#: orgSeries-manage.php:120
+#: addons/publisher/series_issue_manager.php:969
+#: orgSeries-manage.php:135
 #. translators: %s: post title
 #. translators: %s: term name
 #, php-format
 msgid "Move up: %s"
 msgstr "เลื่อนขึ้น: %s"
 
-#: addons/publisher/series_issue_manager.php:918
-#: orgSeries-manage.php:122
+#: addons/publisher/series_issue_manager.php:971
+#: orgSeries-manage.php:137
 #. translators: %s: post title
 #. translators: %s: term name
 #, php-format
 msgid "Move down: %s"
 msgstr "เลื่อนลง: %s"
 
-#: addons/publisher/series_issue_manager.php:920
-#: orgSeries-manage.php:124
+#: addons/publisher/series_issue_manager.php:973
+#: orgSeries-manage.php:139
 #. translators: 1: post title, 2: new position, 3: total number of posts
 #. translators: 1: term name, 2: new position, 3: number of rows
 #, php-format
 msgid "%1$s moved to position %2$d of %3$d."
 msgstr "%1$s เลื่อนไปยังตำแหน่ง %2$d จาก %3$d."
 
-#: addons/publisher/series_issue_manager.php:921
+#: addons/publisher/series_issue_manager.php:974
 msgid "Order changed. Save to keep the new order."
 msgstr "เปลี่ยนลำดับแล้ว บันทึกเพื่อรักษาลำดับใหม่."
 
-#: addons/publisher/series_issue_manager.php:935
-#: addons/publisher/series_issue_manager.php:947
+#: addons/publisher/series_issue_manager.php:988
+#: addons/publisher/series_issue_manager.php:1000
 msgid "Number of items per page"
 msgstr "จำนวนรายการต่อหน้า"
 
-#: addons/publisher/series_issue_manager.php:1003
+#: addons/publisher/series_issue_manager.php:1083
 msgid "Publishing Series:"
 msgstr "การเผยแพร่ซีรีส์:"
 
-#: addons/publisher/series_issue_manager.php:1010
+#: addons/publisher/series_issue_manager.php:1090
 #. translators: %s: search keywords
 #, php-format
 msgid "Search results for &#8220;%s&#8221;"
 msgstr "ผลการค้นหาสำหรับ &#8220;%s&#8221;"
 
-#: addons/publisher/series_issue_manager.php:1025
+#: addons/publisher/series_issue_manager.php:1105
 msgid "Search"
 msgstr "ค้นหา"
 
-#: addons/publisher/series_issue_manager.php:1078
+#: addons/publisher/series_issue_manager.php:1158
 msgid "Publication Date/Time:"
 msgstr "วันที่/เวลาการเผยแพร่:"
 
-#: addons/publisher/series_issue_manager.php:1089
+#: addons/publisher/series_issue_manager.php:1169
 msgid "Month"
 msgstr "เดือน"
 
-#: addons/publisher/series_issue_manager.php:1098
+#: addons/publisher/series_issue_manager.php:1178
 msgid "Day"
 msgstr "วัน"
 
-#: addons/publisher/series_issue_manager.php:1099
+#: addons/publisher/series_issue_manager.php:1179
 msgid "Year"
 msgstr "ปี"
 
-#: addons/publisher/series_issue_manager.php:1100
+#: addons/publisher/series_issue_manager.php:1180
 msgid "Hour"
 msgstr "ชั่วโมง"
 
-#: addons/publisher/series_issue_manager.php:1101
+#: addons/publisher/series_issue_manager.php:1181
 msgid "Minute"
 msgstr "นาที"
 
-#: addons/publisher/series_issue_manager.php:1135
-#: addons/publisher/series_issue_manager.php:1205
-#: addons/publisher/series_issue_manager.php:1342
+#: addons/publisher/series_issue_manager.php:1206
+#: addons/publisher/series_issue_manager.php:1233
+msgid "Unpublish Series"
+msgstr "ยกเลิกการเผยแพร่ซีรีส์"
+
+#: addons/publisher/series_issue_manager.php:1209
+msgid ""
+"Move all published and scheduled posts in this series back to Pending "
+"Review?"
+msgstr ""
+"ย้ายโพสต์ที่เผยแพร่แล้วและกำหนดเวลาไว้ทั้งหมดในซีรีส์นี้กลับไปเป็นรอตรวจสอบห"
+"รือไม่"
+
+#: addons/publisher/series_issue_manager.php:1220
+#. translators: %d: number of posts
+#, php-format
+msgid ""
+"Move %d published or scheduled post in this series back to Pending Review. "
+"Its series order is kept."
+msgid_plural ""
+"Move %d published or scheduled posts in this series back to Pending Review. "
+"Their series order is kept."
+msgstr[0] ""
+"ย้ายโพสต์ที่เผยแพร่แล้วหรือกำหนดเวลาไว้ %d "
+"รายการในซีรีส์นี้กลับไปเป็นรอตรวจสอบ โดยจะคงลำดับในซีรีส์ไว้"
+
+#: addons/publisher/series_issue_manager.php:1261
+#: addons/publisher/series_issue_manager.php:1331
+#: addons/publisher/series_issue_manager.php:1478
 msgid "Update Order"
 msgstr "อัปเดตลำดับ"
 
-#: addons/publisher/series_issue_manager.php:1162
+#: addons/publisher/series_issue_manager.php:1288
 msgid "Series Order:"
 msgstr "ลำดับซีรีส์:"
 
-#: addons/publisher/series_issue_manager.php:1165
+#: addons/publisher/series_issue_manager.php:1291
 msgid ""
 "Drag the post names into the order you want them to be in the series, from "
 "the first part to the last part."
 msgstr "ลากชื่อโพสต์ไปยังลำดับที่คุณต้องการให้เป็นในชุด จากส่วนแรกไปยังส่วนสุดท้าย."
 
-#: addons/publisher/series_issue_manager.php:1177
+#: addons/publisher/series_issue_manager.php:1303
 msgid "Search Posts"
 msgstr "ค้นหาโพสต์"
 
-#: addons/publisher/series_issue_manager.php:1215
+#: addons/publisher/series_issue_manager.php:1341
 msgid "Order Tools"
 msgstr "สั่งซื้อเครื่องมือ"
 
-#: addons/publisher/series_issue_manager.php:1219
-msgid "Automatically reorder this series by publication date."
-msgstr "จัดเรียงลำดับซีรีส์นี้โดยอัตโนมัติตามวันที่เผยแพร่."
+#: addons/publisher/series_issue_manager.php:1345
+msgid "Automatically reorder this series by publication date or title."
+msgstr "จัดเรียงซีรีส์นี้ใหม่โดยอัตโนมัติตามวันที่เผยแพร่หรือชื่อเรื่อง"
 
-#: addons/publisher/series_issue_manager.php:1227
+#: addons/publisher/series_issue_manager.php:1353
 msgid "Order by publication date: Oldest first"
 msgstr "จัดเรียงตามวันที่เผยแพร่: เก่าสุดก่อน"
 
-#: addons/publisher/series_issue_manager.php:1237
+#: addons/publisher/series_issue_manager.php:1363
 msgid "Order by publication date: Newest first"
 msgstr "จัดเรียงตามวันที่เผยแพร่: ใหม่สุดก่อน"
 
-#: addons/publisher/series_issue_manager.php:1262
+#: addons/publisher/series_issue_manager.php:1373
+msgid "Order by title"
+msgstr "เรียงตามชื่อเรื่อง"
+
+#: addons/publisher/series_issue_manager.php:1398
 msgid "Unpublished posts in series:"
 msgstr "โพสต์ที่ยังไม่ได้เผยแพร่ในซีรีส์:"
 
-#: addons/publisher/series_issue_manager.php:1265
+#: addons/publisher/series_issue_manager.php:1401
 msgid ""
 "When these posts are published, they will be added after the last current "
 "post in the series."
@@ -2259,15 +2328,15 @@ msgstr ""
 "เมื่อโพสต์เหล่านี้ถูกเผยแพร่ "
 "พวกเขาจะถูกเพิ่มหลังจากโพสต์ปัจจุบันล่าสุดในชุด."
 
-#: addons/publisher/series_issue_manager.php:1302
+#: addons/publisher/series_issue_manager.php:1438
 msgid "Unpublished Posts"
 msgstr "โพสต์ที่ยังไม่ได้เผยแพร่"
 
-#: addons/publisher/series_issue_manager.php:1317
+#: addons/publisher/series_issue_manager.php:1453
 msgid "Publish Unpublished Posts"
 msgstr "เผยแพร่โพสต์ที่ยังไม่ได้เผยแพร่"
 
-#: addons/publisher/series_issue_manager.php:1327
+#: addons/publisher/series_issue_manager.php:1463
 msgid "Unpublished Series Order"
 msgstr "ลำดับซีรีส์ที่ยังไม่ได้เผยแพร่"
 
@@ -2525,11 +2594,6 @@ msgstr "การอัปเกรดซีรีส์เสร็จสิ้
 #, php-format
 msgid "Series order sync completed. %d posts updated."
 msgstr "การซิงค์ลำดับซีรีส์เสร็จสิ้นแล้ว %d โพสต์ได้รับการอัปเดต."
-
-#: inc/settings/settings-validation.php:89
-#: orgSeries-setup.php:286
-msgid "Search Series"
-msgstr "ค้นหาซีรีส์"
 
 #: inc/settings/settings-validation.php:90
 #: orgSeries-setup.php:287
@@ -2900,7 +2964,7 @@ msgid "Alphabetical Z-A"
 msgstr "ตัวอักษร Z-A"
 
 #: inc/settings/tab-metabox.php:38
-#: includes-core/Mcp/Settings.php:105
+#: includes-core/Mcp/Settings.php:110
 msgid "Show \"Add New\""
 msgstr "แสดง \"เพิ่มใหม่\""
 
@@ -2909,7 +2973,7 @@ msgid "Show Add New"
 msgstr "แสดงเพิ่มใหม่"
 
 #: inc/settings/tab-metabox.php:42
-#: includes-core/Mcp/Settings.php:106
+#: includes-core/Mcp/Settings.php:111
 msgid "Show \"Post title in widget\""
 msgstr "แสดง \"ชื่อโพสต์ใน widget\""
 
@@ -2939,12 +3003,12 @@ msgstr "ตามที่ในแม่แบบ"
 
 #: inc/settings/tab-post-details.php:50
 #: inc/settings/tab-post-details.php:51
-#: includes-core/Mcp/Settings.php:91
+#: includes-core/Mcp/Settings.php:96
 msgid "Display Series Post Details?"
 msgstr "แสดงรายละเอียดโพสต์ซีรีส์?"
 
 #: inc/settings/tab-post-details.php:55
-#: includes-core/Mcp/Settings.php:93
+#: includes-core/Mcp/Settings.php:98
 msgid "Post Details Selection"
 msgstr "การเลือกข้อมูลรายละเอียดโพสต์"
 
@@ -2962,7 +3026,7 @@ msgid "Loading…"
 msgstr "กำลังโหลด…"
 
 #: inc/settings/tab-post-details.php:65
-#: includes-core/Mcp/Settings.php:96
+#: includes-core/Mcp/Settings.php:101
 msgid "Post Details Position"
 msgstr "ตำแหน่งรายละเอียดโพสต์"
 
@@ -2997,7 +3061,7 @@ msgid "Display Post List Boxes?"
 msgstr "แสดงกล่องรายการโพสต์หรือไม่?"
 
 #: inc/settings/tab-post-list-box.php:55
-#: includes-core/Mcp/Settings.php:92
+#: includes-core/Mcp/Settings.php:97
 msgid "Post List Boxes Selection"
 msgstr "การเลือกกล่องรายการโพสต์"
 
@@ -3007,7 +3071,7 @@ msgid "Edit this box"
 msgstr "แก้ไขกล่องนี้"
 
 #: inc/settings/tab-post-list-box.php:65
-#: includes-core/Mcp/Settings.php:95
+#: includes-core/Mcp/Settings.php:100
 msgid "Post List Box Position"
 msgstr "ตำแหน่งกล่องรายการโพสต์"
 
@@ -3042,17 +3106,17 @@ msgstr "กำหนดค่าการแสดงการนำทางข
 
 #: inc/settings/tab-post-navigation.php:50
 #: inc/settings/tab-post-navigation.php:51
-#: includes-core/Mcp/Settings.php:90
+#: includes-core/Mcp/Settings.php:95
 msgid "Display Series Navigation?"
 msgstr "แสดงการนำทางของซีรีส์หรือไม่?"
 
 #: inc/settings/tab-post-navigation.php:55
-#: includes-core/Mcp/Settings.php:94
+#: includes-core/Mcp/Settings.php:99
 msgid "Navigation Selection"
 msgstr "การเลือกการนำทาง"
 
 #: inc/settings/tab-post-navigation.php:65
-#: includes-core/Mcp/Settings.php:97
+#: includes-core/Mcp/Settings.php:102
 msgid "Navigation Position"
 msgstr "ตำแหน่งการนำทาง"
 
@@ -3062,19 +3126,19 @@ msgstr "เทมเพลตการนำทาง"
 
 #: inc/settings/tab-post-navigation.php:85
 #: inc/settings/tab-post-navigation.php:86
-#: includes-core/Mcp/Settings.php:98
+#: includes-core/Mcp/Settings.php:103
 msgid "Next Post Text"
 msgstr "ข้อความโพสต์ถัดไป"
 
 #: inc/settings/tab-post-navigation.php:90
 #: inc/settings/tab-post-navigation.php:91
-#: includes-core/Mcp/Settings.php:99
+#: includes-core/Mcp/Settings.php:104
 msgid "Previous Post Text"
 msgstr "ข้อความโพสต์ก่อนหน้า"
 
 #: inc/settings/tab-post-navigation.php:95
 #: inc/settings/tab-post-navigation.php:96
-#: includes-core/Mcp/Settings.php:100
+#: includes-core/Mcp/Settings.php:105
 msgid "First Post Text"
 msgstr "ข้อความโพสต์แรก"
 
@@ -3084,7 +3148,7 @@ msgid "Post Types"
 msgstr "Post Types"
 
 #: inc/settings/tab-post-types.php:13
-#: inc/utility-functions.php:883
+#: inc/utility-functions.php:886
 msgid "Custom Post Type Support"
 msgstr "การรองรับ Post Type ที่กำหนดเอง"
 
@@ -3115,7 +3179,7 @@ msgid "Settings for Series Categories archive URL and display behavior."
 msgstr "การตั้งค่าสำหรับ URL ของหมวดหมู่ซีรีส์และพฤติกรรมการแสดงผล."
 
 #: inc/settings/tab-series-category.php:30
-#: includes-core/Mcp/Settings.php:102
+#: includes-core/Mcp/Settings.php:107
 msgid "Series Categories URL Base:"
 msgstr "พื้นฐาน URL ของหมวดหมู่ซีรีส์:"
 
@@ -3128,7 +3192,7 @@ msgstr ""
 "เก่าจะแ_redirect ไปยังฐานใหม่."
 
 #: inc/settings/tab-series-category.php:40
-#: includes-core/Mcp/Settings.php:103
+#: includes-core/Mcp/Settings.php:108
 msgid "Series Categories Archive Template:"
 msgstr "เทมเพลตหมวดหมู่ซีรีส์:"
 
@@ -3177,7 +3241,7 @@ msgstr ""
 "เริ่มต้น."
 
 #: inc/settings/tab-taxonomy.php:32
-#: includes-core/Mcp/Settings.php:101
+#: includes-core/Mcp/Settings.php:106
 msgid "Series Taxonomy Slug:"
 msgstr "ซีรีส์ Taxonomy Slug:"
 
@@ -3225,33 +3289,37 @@ msgstr "ขอโทษ, ไม่พบผลลัพธ์."
 msgid "Series navigation"
 msgstr "การนำทางซีรี่ส์"
 
-#: inc/utility-functions.php:883
+#: inc/utility-functions.php:886
 msgid "Allow custom post types to be used with PublishPress Series."
 msgstr "อนุญาตให้ใช้ post types ที่กำหนดเองกับ PublishPress Series."
 
-#: inc/utility-functions.php:884, fuzzy
+#: inc/utility-functions.php:887, fuzzy
 msgid "Shortcodes"
 msgstr "Shortcodes"
 
-#: inc/utility-functions.php:884
+#: inc/utility-functions.php:887
 msgid "Provides shortcodes to display series information."
 msgstr "ให้ shortcodes เพื่อแสดงข้อมูลซีรีส์."
 
-#: inc/utility-functions.php:885
+#: inc/utility-functions.php:888
 msgid "Extra Tokens"
 msgstr "โทเค็นพิเศษ"
 
-#: inc/utility-functions.php:885
+#: inc/utility-functions.php:888
 msgid "Provides extra tokens to customize the output of series information."
 msgstr "ให้โทเค็นพิเศษเพื่อปรับแต่งผลลัพธ์ของข้อมูลซีรีส์."
 
-#: inc/utility-functions.php:886
+#: inc/utility-functions.php:889
 msgid "Multiple Series"
 msgstr "หลายซีรีส์"
 
-#: inc/utility-functions.php:886
+#: inc/utility-functions.php:889
 msgid "Allows authors to add posts to more than one series."
 msgstr "อนุญาตให้ผู้เขียนเพิ่มโพสต์ไปยังหลายซีรีส์."
+
+#: inc/utility-functions.php:907
+msgid "(opens in a new tab)"
+msgstr "(เปิดในแท็บใหม่)"
 
 #: inc/welcome/welcome-panel.php:93
 msgid "Welcome panel dismissed."
@@ -3317,63 +3385,63 @@ msgstr "รายการชุด"
 msgid "Display a customizable list of Series or Series Categories."
 msgstr "แสดงรายการที่ปรับแต่งได้ของชุดหรือหมวดหมู่ชุด."
 
-#: includes-core/class-blocks.php:439
+#: includes-core/class-blocks.php:392
 #. translators: %s: Number of series.
 #, php-format
 msgid "%s series"
 msgid_plural "%s series"
 msgstr[0] "%s ชุด"
 
-#: includes-core/class-blocks.php:445
+#: includes-core/class-blocks.php:398
 #. translators: %s: Number of posts.
 #, php-format
 msgid "%s post"
 msgid_plural "%s posts"
 msgstr[0] "%s โพสต์"
 
-#: includes-core/class-blocks.php:497
+#: includes-core/class-blocks.php:450
 msgid "Editorial Series"
 msgstr "ชุดบรรณาธิการ"
 
-#: includes-core/class-blocks.php:499
-#: includes-core/class-blocks.php:507
-#: includes-core/class-blocks.php:515
+#: includes-core/class-blocks.php:452
+#: includes-core/class-blocks.php:460
+#: includes-core/class-blocks.php:468
 msgid "A sample Series Category description."
 msgstr "คำอธิบายหมวดหมู่ชุดตัวอย่าง"
 
-#: includes-core/class-blocks.php:505
+#: includes-core/class-blocks.php:458
 msgid "Magazine Issues"
 msgstr "ฉบับนิตยสาร"
 
-#: includes-core/class-blocks.php:513
+#: includes-core/class-blocks.php:466
 msgid "Tutorial Collections"
 msgstr "คอลเลกชันบทเรียน"
 
-#: includes-core/class-blocks.php:525
+#: includes-core/class-blocks.php:478
 msgid "Alpha Series"
 msgstr "ชุดอัลฟา"
 
-#: includes-core/class-blocks.php:527
-#: includes-core/class-blocks.php:535
-#: includes-core/class-blocks.php:543
+#: includes-core/class-blocks.php:480
+#: includes-core/class-blocks.php:488
+#: includes-core/class-blocks.php:496
 msgid "A sample description for this Series."
 msgstr "คำอธิบายสำหรับชุดนี้"
 
-#: includes-core/class-blocks.php:533
+#: includes-core/class-blocks.php:486
 msgid "Bravo Series"
 msgstr "ชุดบราวโว"
 
-#: includes-core/class-blocks.php:541
+#: includes-core/class-blocks.php:494
 msgid "Charlie Series"
 msgstr "ชุดชาร์ลี"
 
-#: includes-core/class-blocks.php:914
+#: includes-core/class-blocks.php:867
 #: assets/js/publishpress-series-blocks.js:60
 msgid "Default layout"
 msgstr "เค้าโครงเริ่มต้น"
 
-#: includes-core/class-blocks.php:947
-#: orgSeries-widgets.php:427
+#: includes-core/class-blocks.php:900
+#: orgSeries-widgets.php:428
 #: assets/js/publishpress-series-blocks.js:22
 msgid "Current series"
 msgstr "ชุดปัจจุบัน"
@@ -3495,6 +3563,13 @@ msgid ""
 "require native read/edit permission. Read expected_hash from get-series "
 "before adding a new membership. dry_run previews."
 msgstr ""
+"แทนที่การเป็นสมาชิกด้วยรายการ; [] จะนำออกทั้งหมด "
+"ไม่ต้องระบุรายการหากต้องการอัปเดตเฉพาะ short_title "
+"ส่วนที่ศูนย์จะใช้การจัดวางอัตโนมัติแบบเนทีฟ การใช้ Multiple Series "
+"ต้องเปิดใช้งาน Pro Multiple Series "
+"โพสต์ทั้งหมดที่อาจมีการเปลี่ยนหมายเลขต้องมีสิทธิ์อ่าน/แก้ไขแบบเนทีฟ อ่าน "
+"expected_hash จาก get-series ก่อนเพิ่มการเป็นสมาชิกใหม่ dry_run "
+"จะแสดงตัวอย่างการเปลี่ยนแปลง"
 
 #: includes-core/Mcp/Content.php:31
 msgid "Update Series memberships for multiple posts"
@@ -3801,11 +3876,11 @@ msgstr ""
 "ไม่สามารถยืนยันการดำเนินการนี้ได้อย่างเต็มที่ อ่านวัตถุก่อนที่จะลองใหม่; "
 "การเปลี่ยนแปลงบางอย่างอาจถูกบันทึกไว้แล้ว."
 
-#: includes-core/Mcp/Settings.php:79
+#: includes-core/Mcp/Settings.php:84
 msgid "Read Series settings and choices"
 msgstr "อ่านการตั้งค่าและตัวเลือกของ Series"
 
-#: includes-core/Mcp/Settings.php:79
+#: includes-core/Mcp/Settings.php:84
 msgid ""
 "Discover native Series Settings: automatic displays, layouts, legacy "
 "templates, category archives, metabox, sorting, uninstall policy and active "
@@ -3817,11 +3892,11 @@ msgstr ""
 "และฟีเจอร์ Pro ที่เปิดใช้งาน Boolean ใช้ JSON true/false; "
 "รหัสเลย์เอาต์เป็นจำนวนเต็ม ไม่มีใบอนุญาตหรือข้อมูลรับรองบัญชีถูกส่งกลับ."
 
-#: includes-core/Mcp/Settings.php:80
+#: includes-core/Mcp/Settings.php:85
 msgid "Update Series settings"
 msgstr "อัปเดตการตั้งค่า Series"
 
-#: includes-core/Mcp/Settings.php:80
+#: includes-core/Mcp/Settings.php:85
 msgid ""
 "Patch the exact keys discovered by get-plugin-settings. Preserve omitted "
 "settings. Read expected_hash first. dry_run previews without saving. Pro "
@@ -3833,11 +3908,11 @@ msgstr ""
 "addon และ post-type จะมีผลในคำขอถัดไป การย้ายอัตลักษณ์ taxonomy "
 "ยังคงอยู่ในการจัดการแบบเนทีฟ."
 
-#: includes-core/Mcp/Settings.php:89
+#: includes-core/Mcp/Settings.php:94
 msgid "Display Series Post List Boxes?"
 msgstr "แสดงกล่องรายการโพสต์ของ Series หรือไม่?"
 
-#: includes-core/Mcp/Settings.php:154
+#: includes-core/Mcp/Settings.php:159
 msgid "This text requires unfiltered_html. Use safe post HTML."
 msgstr "ข้อความนี้ต้องการ unfiltered_html ใช้ HTML โพสต์ที่ปลอดภัย."
 
@@ -3871,146 +3946,174 @@ msgstr "เอกสารรายละเอียดยังมีอยู
 msgid "View Knowledge Base"
 msgstr "ดูฐานความรู้"
 
-#: orgSeries-admin.php:44
+#: orgSeries-admin.php:45
 msgid "An error occured"
 msgstr "เกิดข้อผิดพลาด"
 
-#: orgSeries-admin.php:48
+#: orgSeries-admin.php:49
 #. translators: %1$s: Number of series migrated.
 #, php-format
 msgid "%1$s series migrated to new taxonomy"
 msgstr "%1$s ซีรีส์ถูกย้ายไปยัง taxonomy ใหม่"
 
-#: orgSeries-admin.php:103
-msgid "No series found."
-msgstr "ไม่พบ series."
-
 #: orgSeries-admin.php:104
-msgid "1 series found."
-msgstr "พบ 1 series."
-
-#: orgSeries-admin.php:106
-#. translators: %d: number of series matching the search
-#, php-format
-msgid "%d series found."
-msgstr "%d series ถูกพบ."
-
-#: orgSeries-admin.php:107
 msgid "Enter a name for the new series."
 msgstr "กรุณาใส่ชื่อสำหรับ series ใหม่."
 
-#: orgSeries-admin.php:143
+#: orgSeries-admin.php:117
+msgid "Searching series…"
+msgstr "กำลังค้นหาซีรีส์…"
+
+#: orgSeries-admin.php:118
+msgid "Could not search series. Please try again."
+msgstr "ค้นหาซีรีส์ไม่สำเร็จ โปรดลองอีกครั้ง"
+
+#: orgSeries-admin.php:120
+msgid "1 series loaded."
+msgstr "โหลดซีรีส์แล้ว 1 รายการ"
+
+#: orgSeries-admin.php:122
+#. translators: %d: number of series in the current result page
+#, php-format
+msgid "%d series loaded."
+msgstr "%d ซีรีส์ที่โหลดแล้ว"
+
+#: orgSeries-admin.php:125
+msgid "Opens in a new tab"
+msgstr "เปิดในแท็บใหม่"
+
+#: orgSeries-admin.php:170
+msgid "Invalid post type."
+msgstr "ประเภทโพสต์ไม่ถูกต้อง"
+
+#: orgSeries-admin.php:176
+msgid "You cannot edit this post."
+msgstr "คุณไม่สามารถแก้ไขโพสต์นี้ได้"
+
+#: orgSeries-admin.php:179
+msgid "You cannot edit this post type."
+msgstr "คุณไม่สามารถแก้ไขประเภทโพสต์นี้ได้"
+
+#: orgSeries-admin.php:188
+msgid "Could not search series."
+msgstr "ค้นหาซีรีส์ไม่สำเร็จ"
+
+#: orgSeries-admin.php:231
 msgid "Custom Template"
 msgstr "แม่แบบที่กำหนดเอง"
 
-#: orgSeries-admin.php:144
+#: orgSeries-admin.php:232
 msgid "Layout options loaded."
 msgstr "ตัวเลือกเลย์เอาต์โหลดแล้ว."
 
-#: orgSeries-admin.php:145
+#: orgSeries-admin.php:233
 msgid "Layout options could not be loaded. Reload the page to try again."
 msgstr "ไม่สามารถโหลดตัวเลือกเลย์เอาต์ได้ โหลดหน้าใหม่เพื่อลองอีกครั้ง."
 
-#: orgSeries-admin.php:168
+#: orgSeries-admin.php:256
 #. translators: 1: Plugin name wrapped in a strong tag, 2: Five star icons.
 #, php-format
 msgid "If you like %1$s, please leave us a %2$s rating. Thank you!"
 msgstr "ถ้าคุณชอบ %1$s กรุณาให้คะแนนเรา %2$s ขอบคุณ!"
 
-#: orgSeries-admin.php:170
+#: orgSeries-admin.php:258
 msgid "five-star"
 msgstr "ห้าดาว"
 
-#: orgSeries-admin.php:180
+#: orgSeries-admin.php:268
 msgid "About PublishPress Series"
 msgstr "เกี่ยวกับ PublishPress Series"
 
-#: orgSeries-admin.php:180
+#: orgSeries-admin.php:268
 msgid "About"
 msgstr "เกี่ยวกับ"
 
-#: orgSeries-admin.php:181
+#: orgSeries-admin.php:269
 msgid "PublishPress Series Documentation"
 msgstr "เอกสาร PublishPress Series"
 
-#: orgSeries-admin.php:181
+#: orgSeries-admin.php:269
 msgid "Documentation"
 msgstr "เอกสาร"
 
-#: orgSeries-admin.php:182
+#: orgSeries-admin.php:270
 msgid "Contact the PublishPress team"
 msgstr "ติดต่อทีม PublishPress"
 
-#: orgSeries-admin.php:182
+#: orgSeries-admin.php:270
 msgid "Contact"
 msgstr "ติดต่อ"
 
-#: orgSeries-admin.php:183
+#: orgSeries-admin.php:271
 msgid "Follow PublishPress on Twitter"
 msgstr "ติดตาม PublishPress บน Twitter"
 
-#: orgSeries-admin.php:184
+#: orgSeries-admin.php:272
 msgid "Follow PublishPress on Facebook"
 msgstr "ติดตาม PublishPress บน Facebook"
 
-#: orgSeries-admin.php:206
+#: orgSeries-admin.php:294
 msgid "Select Media"
 msgstr "เลือกสื่อ"
 
-#: orgSeries-admin.php:207
+#: orgSeries-admin.php:295
 msgid "Selected Image:"
 msgstr "ภาพที่เลือก:"
 
-#: orgSeries-admin.php:217
+#: orgSeries-admin.php:305
 msgid "Sorry but you don't have permission to add series"
 msgstr "ขอโทษ แต่คุณไม่มีสิทธิ์ในการเพิ่มซีรีส์"
 
-#: orgSeries-admin.php:221
+#: orgSeries-admin.php:309
 msgid "Sorry but security check failed"
 msgstr "ขอโทษค่ะ แต่การตรวจสอบความปลอดภัยล้มเหลว"
 
-#: orgSeries-admin.php:229
+#: orgSeries-admin.php:317
 msgid "The name you picked isn't sanitizing correctly. Try something different."
 msgstr "ชื่อที่คุณเลือกไม่ถูกต้อง ลองใช้ชื่ออื่น"
 
-#: orgSeries-admin.php:236
+#: orgSeries-admin.php:324
 msgid ""
 "Hmm... it looks like there is already a series with that name. Try "
 "something else"
 msgstr "อืม... ดูเหมือนว่าจะมีซีรีส์ที่มีชื่อนั้นอยู่แล้ว ลองใช้ชื่ออื่นดู"
 
-#: orgSeries-admin.php:247
-#: orgSeries-manage.php:257
+#: orgSeries-admin.php:335
+#: orgSeries-manage.php:288
 msgid "Series added."
 msgstr "เพิ่มซีรีส์แล้ว"
 
-#: orgSeries-admin.php:361
+#: orgSeries-admin.php:449
 #: orgSeries-taxonomy.php:1053
 msgid "Not part of a series"
 msgstr "ไม่เป็นส่วนหนึ่งของซีรีส์"
 
-#: orgSeries-admin.php:417
+#: orgSeries-admin.php:525
 msgid "New series name"
 msgstr "ชื่อชุดใหม่"
 
-#: orgSeries-admin.php:425
+#: orgSeries-admin.php:533
 msgid "Search series"
 msgstr "ค้นหาซีรีส์"
 
-#: orgSeries-admin.php:443
+#: orgSeries-admin.php:547
+msgid "Load more series"
+msgstr "โหลดซีรีส์เพิ่มเติม"
+
+#: orgSeries-admin.php:558
 msgid "Series Part:"
 msgstr "ส่วนของซีรีส์:"
 
-#: orgSeries-admin.php:444
+#: orgSeries-admin.php:559
 #: orgSeries-taxonomy.php:1018
 msgid "Series Part"
 msgstr "ส่วนชุด"
 
-#: orgSeries-admin.php:450
+#: orgSeries-admin.php:565
 msgid "Post title in widget:"
 msgstr "ชื่อโพสต์ใน widget:"
 
-#: orgSeries-admin.php:452
+#: orgSeries-admin.php:567
 msgid ""
 "A short title of this post that will be used in the Series widget. Leave "
 "blank to use the full title."
@@ -4018,44 +4121,44 @@ msgstr ""
 "ชื่อเรื่องสั้นของโพสต์นี้ที่จะถูกใช้ใน widget ซีรีส์. "
 "ทิ้งว่างไว้เพื่อใช้ชื่อเต็ม."
 
-#: orgSeries-admin.php:454
+#: orgSeries-admin.php:569
 msgid "Post title in widget"
 msgstr "ชื่อโพสต์ใน widget"
 
-#: orgSeries-admin.php:541
+#: orgSeries-admin.php:656
 #. translators: 1: Series edit URL, 2: Series name for the link title, 3: Series name.
 #, php-format
 msgid "<a href=\"%1$s\" title=\"%2$s\">%3$s</a> (No part number)"
 msgstr "<a href=\"%1$s\" title=\"%2$s\">%3$s</a> (ไม่มีหมายเลขส่วน)"
 
-#: orgSeries-admin.php:544
+#: orgSeries-admin.php:659
 #. translators: 1: Part number, 2: Total posts, 3: Series edit URL, 4: Series name for the link title, 5: Series name.
 #, php-format
 msgid "<a href=\"%3$s\" title=\"%4$s\">%5$s</a> (Part %1$s of %2$s)"
 msgstr "<a href=\"%3$s\" title=\"%4$s\">%5$s</a> (ส่วน %1$s ของ %2$s)"
 
-#: orgSeries-admin.php:549
+#: orgSeries-admin.php:664
 #. translators: 1: Series edit URL, 2: Series name for the link title, 3: Series name.
 #, php-format
 msgid "<a href=\"%1$s\" title=\"%2$s\">%3$s</a>  (No Part Number)"
 msgstr "<a href=\"%1$s\" title=\"%2$s\">%3$s</a>  (ไม่มีหมายเลขชิ้นส่วน)"
 
-#: orgSeries-admin.php:555
+#: orgSeries-admin.php:670
 #: orgSeries-setup.php:297
 #: orgSeries-taxonomy.php:1012
 #: orgSeries-taxonomy.php:1075
 msgid "No Series"
 msgstr "ไม่มีซีรีส์"
 
-#: orgSeries-admin.php:580
+#: orgSeries-admin.php:695
 msgid "View all series"
 msgstr "ดูซีรีส์ทั้งหมด"
 
-#: orgSeries-admin.php:584
+#: orgSeries-admin.php:699
 msgid "Filter by series"
 msgstr "กรองตาม series"
 
-#: orgSeries-admin.php:594
+#: orgSeries-admin.php:709
 msgid "Manage All Series"
 msgstr "จัดการซีรีส์ทั้งหมด"
 
@@ -4073,19 +4176,23 @@ msgstr ""
 msgid "Database error: %s"
 msgstr "ข้อผิดพลาดของฐานข้อมูล: %s"
 
-#: orgSeries-manage.php:125
+#: orgSeries-manage.php:50
+msgid "Move"
+msgstr "ย้าย"
+
+#: orgSeries-manage.php:140
 msgid "Order saved."
 msgstr "บันทึกคำสั่งเรียบร้อย."
 
-#: orgSeries-manage.php:126
+#: orgSeries-manage.php:141
 msgid "The new order could not be saved. Reload the page and try again."
 msgstr "ไม่สามารถบันทึกคำสั่งใหม่ได้ โหลดหน้าใหม่และลองอีกครั้ง."
 
-#: orgSeries-manage.php:158
+#: orgSeries-manage.php:172
 msgid "Term Order"
 msgstr "ลำดับคำศัพท์"
 
-#: orgSeries-manage.php:159
+#: orgSeries-manage.php:173
 msgid ""
 "To reposition an item, drag and drop the row by \"clicking and holding\" it "
 "anywhere and moving it to its new position."
@@ -4093,7 +4200,7 @@ msgstr ""
 "ในการจัดตำแหน่งรายการใหม่ ให้ลากและวางแถวโดย \"คลิกและกด\" "
 "มันที่ใดก็ได้และย้ายไปยังตำแหน่งใหม่ของมัน."
 
-#: orgSeries-manage.php:160
+#: orgSeries-manage.php:174
 msgid ""
 "You can also use the \"Move up\" and \"Move down\" buttons in each row. "
 "They work with the keyboard and save the new order straight away."
@@ -4101,32 +4208,32 @@ msgstr ""
 "คุณยังสามารถใช้ปุ่ม \"เลื่อนขึ้น\" และ \"เลื่อนลง\" ในแต่ละแถวได้ "
 "พวกมันทำงานร่วมกับแป้นพิมพ์และบันทึกคำสั่งใหม่ทันที."
 
-#: orgSeries-manage.php:258
-#: orgSeries-manage.php:262
+#: orgSeries-manage.php:289
+#: orgSeries-manage.php:293
 msgid "Series deleted."
 msgstr "ลบซีรีส์แล้ว"
 
-#: orgSeries-manage.php:259
+#: orgSeries-manage.php:290
 msgid "Series updated."
 msgstr "อัปเดตซีรีส์แล้ว"
 
-#: orgSeries-manage.php:260
+#: orgSeries-manage.php:291
 msgid "Series not added."
 msgstr "ไม่สามารถเพิ่มซีรีส์ได้"
 
-#: orgSeries-manage.php:261
+#: orgSeries-manage.php:292
 msgid "Series not updated."
 msgstr "ไม่สามารถอัปเดตซีรีส์ได้"
 
-#: orgSeries-manage.php:336
+#: orgSeries-manage.php:367
 msgid "Posts"
 msgstr "โพสต์"
 
-#: orgSeries-manage.php:338, fuzzy
+#: orgSeries-manage.php:369, fuzzy
 msgid "ID"
 msgstr "ID"
 
-#: orgSeries-manage.php:377
+#: orgSeries-manage.php:408
 msgid ""
 "Terms are usually ordered alphabetically, but you can choose your own order "
 "by entering a number (1 for first, etc.) in this field."
@@ -4135,49 +4242,49 @@ msgstr ""
 "แต่คุณสามารถเลือกลำดับของคุณเองได้โดยการป้อนหมายเลข (1 สำหรับแรก ฯลฯ) "
 "ในช่องนี้."
 
-#: orgSeries-manage.php:384
+#: orgSeries-manage.php:415
 msgid "Current series featured image:"
 msgstr "ภาพเด่นของซีรีส์ปัจจุบัน:"
 
-#: orgSeries-manage.php:391
+#: orgSeries-manage.php:422
 msgid "No featured image currently"
 msgstr "ขณะนี้ไม่มีภาพเด่น"
 
-#: orgSeries-manage.php:401
+#: orgSeries-manage.php:432
 msgid ""
 "Delete image? (note: there will not be an image associated with this series "
 "if you select this)"
 msgstr "ลบภาพหรือไม่? (หมายเหตุ: จะไม่มีภาพที่เกี่ยวข้องกับชุดนี้หากคุณเลือกสิ่งนี้)"
 
-#: orgSeries-manage.php:406
+#: orgSeries-manage.php:437
 msgid "Series featured image upload:"
 msgstr "อัปโหลดภาพเด่นของซีรีส์:"
 
-#: orgSeries-manage.php:410
+#: orgSeries-manage.php:441
 msgid "Upload a featured image for the series."
 msgstr "อัปโหลดภาพเด่นสำหรับซีรีส์"
 
-#: orgSeries-manage.php:425
+#: orgSeries-manage.php:456
 msgid "Invalid form data"
 msgstr "ข้อมูลฟอร์มไม่ถูกต้อง"
 
-#: orgSeries-manage.php:435
+#: orgSeries-manage.php:466
 msgid "Invalid nonce, reload and try again"
 msgstr "nonce ไม่ถูกต้อง, กรุณารีโหลดและลองอีกครั้ง"
 
-#: orgSeries-manage.php:444
+#: orgSeries-manage.php:475
 msgid "Invalid taxonomy"
 msgstr "taxonomy ไม่ถูกต้อง"
 
-#: orgSeries-manage.php:450
+#: orgSeries-manage.php:481
 msgid "Not enough permission"
 msgstr "สิทธิ์ไม่เพียงพอ"
 
-#: orgSeries-manage.php:455
+#: orgSeries-manage.php:486
 msgid "Updated successfully"
 msgstr "อัปเดตสำเร็จ"
 
-#: orgSeries-manage.php:546
+#: orgSeries-manage.php:653
 msgid "Series order metadata could not be read. No cleanup was authorized."
 msgstr ""
 "ข้อมูลเมตาของลำดับ Series ไม่สามารถอ่านได้ "
@@ -4275,15 +4382,11 @@ msgstr "ภาพเด่นชุด"
 msgid "View series: %s"
 msgstr "ดูชุด: %s"
 
-#: orgSeries-utility.php:22
-msgid "(opens in a new tab)"
-msgstr "(เปิดในแท็บใหม่)"
-
-#: orgSeries-utility.php:52
+#: orgSeries-utility.php:40
 msgid "Available in PublishPress Series Pro"
 msgstr "มีให้ใน PublishPress Series Pro"
 
-#: orgSeries-utility.php:508
+#: orgSeries-utility.php:496
 msgid "Auto/None"
 msgstr "อัตโนมัติ/ไม่มี"
 
@@ -4296,7 +4399,7 @@ msgid "Most Recent Series"
 msgstr "ชุดล่าสุด"
 
 #: orgSeries-widgets.php:81
-#: orgSeries-widgets.php:299
+#: orgSeries-widgets.php:300
 msgid "Title:"
 msgstr "ชื่อ:"
 
@@ -4316,7 +4419,7 @@ msgid "Hide series with no posts?"
 msgstr "ซ่อนซีรีส์ที่ไม่มีโพสต์หรือไม่?"
 
 #: orgSeries-widgets.php:94
-#: orgSeries-widgets.php:325
+#: orgSeries-widgets.php:326
 msgid "Order by:"
 msgstr "จัดเรียงตาม:"
 
@@ -4365,71 +4468,71 @@ msgstr "ใช้เพื่อแสดงสารบัญของ Series"
 msgid "Select Series"
 msgstr "เลือกซีรีส์"
 
-#: orgSeries-widgets.php:264
+#: orgSeries-widgets.php:265
 msgid "Other posts in series:"
 msgstr "โพสต์อื่นๆ ในซีรีส์:"
 
-#: orgSeries-widgets.php:304
+#: orgSeries-widgets.php:305
 msgid "Show Series Table Of Content"
 msgstr "แสดงสารบัญของซีรีส์"
 
-#: orgSeries-widgets.php:309
+#: orgSeries-widgets.php:310
 msgid "Show Series Table Of Content as:"
 msgstr "แสดงสารบัญของซีรีส์เป็น:"
 
-#: orgSeries-widgets.php:310
+#: orgSeries-widgets.php:311
 msgid "Dropdown:"
 msgstr "แบบเลื่อนลง:"
 
-#: orgSeries-widgets.php:311
+#: orgSeries-widgets.php:312
 msgid "List:"
 msgstr "รายการ:"
 
-#: orgSeries-widgets.php:315
+#: orgSeries-widgets.php:316
 msgid "Show post count:"
 msgstr "แสดงจำนวนโพสต์:"
 
-#: orgSeries-widgets.php:320
+#: orgSeries-widgets.php:321
 msgid "Hide empty series:"
 msgstr "ซ่อนชุดว่าง:"
 
-#: orgSeries-widgets.php:329, fuzzy
+#: orgSeries-widgets.php:330, fuzzy
 msgid "name"
 msgstr "name"
 
-#: orgSeries-widgets.php:330, fuzzy
+#: orgSeries-widgets.php:331, fuzzy
 msgid "count"
 msgstr "count"
 
-#: orgSeries-widgets.php:331, fuzzy
+#: orgSeries-widgets.php:332, fuzzy
 msgid "slug"
 msgstr "slug"
 
-#: orgSeries-widgets.php:332, fuzzy
+#: orgSeries-widgets.php:333, fuzzy
 msgid "series id"
 msgstr "series id"
 
-#: orgSeries-widgets.php:345
+#: orgSeries-widgets.php:346
 msgid "Order:"
 msgstr "เรียงลำดับ:"
 
-#: orgSeries-widgets.php:363
+#: orgSeries-widgets.php:364
 msgid "Exclude series:"
 msgstr "ไม่รวมชุด:"
 
-#: orgSeries-widgets.php:378
+#: orgSeries-widgets.php:379
 msgid "Include series:"
 msgstr "รวมชุด:"
 
-#: orgSeries-widgets.php:393
+#: orgSeries-widgets.php:394
 msgid "Number of Series:"
 msgstr "จำนวนชุด:"
 
-#: orgSeries-widgets.php:398
+#: orgSeries-widgets.php:399
 msgid "Offset:"
 msgstr "ออฟเซ็ต:"
 
-#: orgSeries-widgets.php:400
+#: orgSeries-widgets.php:401
 msgid ""
 "You can select the offset for the number of series (useful for paging).  No "
 "offset if left blank"
@@ -4437,25 +4540,25 @@ msgstr ""
 "คุณสามารถเลือกการเลื่อนสำหรับจำนวนชุด (มีประโยชน์สำหรับการแบ่งหน้า) "
 "ไม่มีการเลื่อนหากเว้นว่าง"
 
-#: orgSeries-widgets.php:404
+#: orgSeries-widgets.php:405
 msgid "Search:"
 msgstr "ค้นหา:"
 
-#: orgSeries-widgets.php:406
+#: orgSeries-widgets.php:407
 msgid ""
 "You can return any series that match this search string (matched against "
 "series names)"
 msgstr "คุณสามารถคืนค่าชุดใด ๆ ที่ตรงกับสตริงการค้นหานี้ (ตรงกับชื่อชุด)"
 
-#: orgSeries-widgets.php:410
+#: orgSeries-widgets.php:411
 msgid "Show other posts in the current series:"
 msgstr "แสดงโพสต์อื่นในชุดปัจจุบัน:"
 
-#: orgSeries-widgets.php:445
+#: orgSeries-widgets.php:446
 msgid "Series widget title:"
 msgstr "ชื่อวิดเจ็ตชุด:"
 
-#: orgSeries-widgets.php:447
+#: orgSeries-widgets.php:448
 msgid "This text will display above other posts in this series."
 msgstr "ข้อความนี้จะแสดงอยู่เหนือโพสต์อื่นในชุดนี้."
 
@@ -4723,22 +4826,22 @@ msgctxt "taxonomy singular name"
 msgid "Series"
 msgstr "ชุด"
 
-#: addons/grouping/legacy-includes.php:730
+#: addons/grouping/legacy-includes.php:731
 msgctxt "series grouping column header"
 msgid "Series"
 msgstr "ชุด"
 
-#: orgSeries-admin.php:487
+#: orgSeries-admin.php:602
 msgctxt "series meta box title"
 msgid "Series"
 msgstr "ชุด"
 
-#: orgSeries-admin.php:512
+#: orgSeries-admin.php:627
 msgctxt "posts list column header"
 msgid "Series"
 msgstr "ชุด"
 
-#: orgSeries-admin.php:604
+#: orgSeries-admin.php:719
 msgctxt "dashboard count label"
 msgid "Series"
 msgid_plural "Series"
@@ -4767,12 +4870,12 @@ msgctxt "series list title"
 msgid "Series"
 msgstr "ชุด"
 
-#: orgSeries-widgets.php:263
+#: orgSeries-widgets.php:264
 msgctxt "widget title default"
 msgid "Series"
 msgstr "ชุด"
 
-#: orgSeries-widgets.php:416
+#: orgSeries-widgets.php:417
 msgctxt "widget section label"
 msgid "Series"
 msgstr "ชุด"
