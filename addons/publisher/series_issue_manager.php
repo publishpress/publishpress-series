@@ -155,6 +155,43 @@ if (!function_exists('ppseries_publisher_get_series_post_ids_by_date')) {
     }
 }
 
+if (!function_exists('ppseries_publisher_get_series_post_ids_by_title')) {
+    /**
+     * Published post IDs of a series in natural title order ("Chapter 2" before "Chapter 10").
+     * Posts with the same title keep their publication date order.
+     *
+     * @param int $series_id Series term ID.
+     *
+     * @return int[]
+     */
+    function ppseries_publisher_get_series_post_ids_by_title($series_id)
+    {
+        $by_date = ppseries_publisher_get_series_post_ids_by_date($series_id, 'ASC');
+        $titles  = [];
+        foreach ($by_date as $position => $post_id) {
+            $titles[$post_id] = [
+                trim(html_entity_decode(wp_strip_all_tags(get_the_title($post_id)), ENT_QUOTES, get_bloginfo('charset'))),
+                $position,
+            ];
+        }
+
+        usort($by_date, static function ($a, $b) use ($titles) {
+            $compare = strnatcasecmp($titles[$a][0], $titles[$b][0]);
+            return $compare !== 0 ? $compare : $titles[$a][1] - $titles[$b][1];
+        });
+
+        return $by_date;
+    }
+}
+
+if (!function_exists('ppseries_publisher_ordering_tool_subactions')) {
+    /** Order Tools subactions that rebuild the whole published order of a series. */
+    function ppseries_publisher_ordering_tool_subactions()
+    {
+        return ['date_asc', 'date_desc', 'title_asc'];
+    }
+}
+
 if (!function_exists('series_issue_manager_pending_order')) {
     function series_issue_manager_pending_order($series_ID, $post_IDs)
     {
@@ -260,12 +297,26 @@ if (!function_exists('series_issue_manager_unpublish')) {
             sort($unpublished);
             update_option('im_unpublished_series', $unpublished);
 
+            // Keep each part as the pending order, so the Publish Series screen lists the posts in series order.
+            // Read them all first: moving a post to pending renumbers the parts of the posts after it.
+            $pending_key = apply_filters('orgseries_pending_part_key', '_pending_series_part', $series_ID);
+            $parts = [];
+        foreach ($posts as $post) {
+            $part = wp_series_part($post, $series_ID);
+            if (is_numeric($part) && (int) $part > 0) {
+                $parts[$post] = (int) $part;
+            }
+        }
+
             // change all published posts in the series to pending
         foreach ($posts as $post) {
             if (!current_user_can('edit_post', $post)) {
                 return;
             }
             if (in_array(get_post_status($post), ppseries_publisher_unpublish_statuses(), true)) {
+                if (isset($parts[$post])) {
+                    update_post_meta($post, $pending_key, $parts[$post]);
+                }
                 wp_update_post(
                     array(
                         'ID' => $post,
@@ -703,7 +754,7 @@ function ppseries_publisher_admin_init()
     $subaction = isset($_REQUEST['subaction']) ? sanitize_key(wp_unslash($_REQUEST['subaction'])) : '';
     $has_ordering_tool = (
         $action === 'order'
-        && in_array($subaction, array( 'date_asc', 'date_desc' ), true)
+        && in_array($subaction, ppseries_publisher_ordering_tool_subactions(), true)
     );
     $mutating = in_array($action, ['publish', 'unpublish', 'ignore'], true)
         || ($action === 'order' && $has_posts)
@@ -779,7 +830,9 @@ function ppseries_publisher_admin_init()
 
         case 'order':
             $subaction = isset($_POST['subaction']) ? sanitize_key(wp_unslash($_POST['subaction'])) : '';
-            if (in_array($subaction, array( 'date_asc', 'date_desc' ), true)) {
+            if ($subaction === 'title_asc') {
+                $post_ids = ppseries_publisher_get_series_post_ids_by_title($series_id);
+            } elseif (in_array($subaction, array( 'date_asc', 'date_desc' ), true)) {
                 $post_ids = ppseries_publisher_get_series_post_ids_by_date(
                     $series_id,
                     $subaction === 'date_desc' ? 'DESC' : 'ASC'
@@ -812,7 +865,7 @@ function ppseries_publisher_admin_init()
                 }
             }
 
-            series_issue_manager_part($series_id, implode(',', $post_ids), in_array($subaction, array( 'date_asc', 'date_desc' ), true));
+            series_issue_manager_part($series_id, implode(',', $post_ids), in_array($subaction, ppseries_publisher_ordering_tool_subactions(), true));
             ppseries_publisher_redirect([
                 'action' => 'part',
                 'series_ID' => $series_id,
@@ -897,7 +950,7 @@ class PPS_Publisher_Admin
             'manage-issues',
             [$this, 'series_issue_manager_admin']
         );
-        add_action("admin_print_scripts-$page", [$this, 'series_issue_manager_scripts']);
+        add_action("admin_print_styles-$page", [$this, 'series_issue_manager_scripts']);
 
         add_action("load-$page", [$this, 'screen_option']);
     }
@@ -961,7 +1014,34 @@ class PPS_Publisher_Admin
     {
         $published = get_option('im_published_series');
         $unpublished = get_option('im_unpublished_series');
-        $series = get_series('orderby=name&hide_empty=0');
+
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only list filtering; no request-driven mutation.
+        $series_search = isset($_GET['s']) ? sanitize_text_field(wp_unslash($_GET['s'])) : '';
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only list filtering; no request-driven mutation.
+        $series_post_count = isset($_GET['series_post_count']) ? sanitize_key(wp_unslash($_GET['series_post_count'])) : 'all';
+        if (!in_array($series_post_count, ['all', 'with-posts', 'empty'], true)) {
+            $series_post_count = 'all';
+        }
+
+        $series_query_args = [
+            'orderby'    => 'name',
+            'hide_empty' => $series_post_count === 'with-posts',
+        ];
+        if ($series_search !== '') {
+            $series_query_args['search'] = $series_search;
+        }
+
+        $series = get_series($series_query_args);
+        if ($series_post_count === 'empty') {
+            $series = array_values(
+                array_filter(
+                    $series,
+                    static function ($series_term) {
+                        return isset($series_term->count) && (int) $series_term->count === 0;
+                    }
+                )
+            );
+        }
 
         // Make sure the options exist
         if ($published === false) {
@@ -1113,6 +1193,52 @@ class PPS_Publisher_Admin
                                     </div>
                                 </form>
                         </div>
+                            <?php
+                            $unpublish_ids = ppseries_publisher_get_unpublish_ids($series_ID);
+                            if (!is_wp_error($unpublish_ids) && !empty($unpublish_ids)) :
+                                $live_count = count(array_filter($unpublish_ids, static function ($id) {
+                                    return in_array(get_post_status($id), ['publish', 'private', 'future'], true);
+                                }));
+                                if ($live_count > 0) :
+                                    ?>
+                        <div id="pp-series-unpublish-div" class="postbox">
+                                <div class="postbox-header">
+                                    <h2 class="hndle ui-sortable-handle"><?php esc_html_e('Unpublish Series', 'organize-series'); ?>
+                                    </h2>
+                                </div>
+                                <form method="post" action="<?php echo esc_url(admin_url('edit.php?page=manage-issues')); ?>" onsubmit="return window.confirm(<?php echo esc_attr(wp_json_encode(__('Move all published and scheduled posts in this series back to Pending Review?', 'organize-series'))); ?>);">
+                                        <?php ppseries_publisher_nonce_field(); ?>
+                                    <input type="hidden" name="page" value="manage-issues" />
+                                    <input type="hidden" name="action" value="unpublish" />
+                                    <input type="hidden" name="series_ID" value="<?php echo esc_attr($series_ID); ?>" />
+                                    <div class="inside">
+                                        <p>
+                                            <?php
+                                            echo esc_html(
+                                                sprintf(
+                                                    /* translators: %d: number of posts */
+                                                    _n(
+                                                        'Move %d published or scheduled post in this series back to Pending Review. Its series order is kept.',
+                                                        'Move %d published or scheduled posts in this series back to Pending Review. Their series order is kept.',
+                                                        $live_count,
+                                                        'organize-series'
+                                                    ),
+                                                    $live_count
+                                                )
+                                            );
+                                            ?>
+                                        </p>
+                                    </div>
+                                    <div id="major-publishing-actions">
+                                        <div id="publishing-action"><input type="submit" value="<?php esc_attr_e('Unpublish Series', 'organize-series'); ?>" class="button" name="unpublish" /></div>
+                                        <div class="clear"></div>
+                                    </div>
+                                </form>
+                        </div>
+                                    <?php
+                                endif;
+                            endif;
+                            ?>
                         <?php endif; ?>
 
                             <div id="submitdiv" class="postbox">
@@ -1216,7 +1342,7 @@ class PPS_Publisher_Admin
                                     </h2>
                                 </div>
                                 <div class="inside">
-                                    <p><?php esc_html_e('Automatically reorder this series by publication date.', 'organize-series'); ?></p>
+                                    <p><?php esc_html_e('Automatically reorder this series by publication date or title.', 'organize-series'); ?></p>
                                     <form method="post" action="<?php echo esc_url(admin_url('edit.php?page=manage-issues')); ?>">
                                         <?php ppseries_publisher_nonce_field(); ?>
                                         <input type="hidden" name="page" value="manage-issues" />
@@ -1235,6 +1361,16 @@ class PPS_Publisher_Admin
                                         <input type="hidden" name="series_ID" value="<?php echo esc_attr($series_ID); ?>" />
                                         <p>
                                             <input type="submit" value="<?php esc_attr_e('Order by publication date: Newest first', 'organize-series'); ?>" class="button" />
+                                        </p>
+                                    </form>
+                                    <form method="post" action="<?php echo esc_url(admin_url('edit.php?page=manage-issues')); ?>">
+                                        <?php ppseries_publisher_nonce_field(); ?>
+                                        <input type="hidden" name="page" value="manage-issues" />
+                                        <input type="hidden" name="action" value="order" />
+                                        <input type="hidden" name="subaction" value="title_asc" />
+                                        <input type="hidden" name="series_ID" value="<?php echo esc_attr($series_ID); ?>" />
+                                        <p>
+                                            <input type="submit" value="<?php esc_attr_e('Order by title', 'organize-series'); ?>" class="button" />
                                         </p>
                                     </form>
                                 </div>

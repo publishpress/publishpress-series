@@ -48,11 +48,99 @@
     max-width: 90px !important;
 }
 
+.ppseries-manage-controls {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    margin: 12px 0;
+}
+
+.ppseries-manage-search,
+.ppseries-manage-filter {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    min-width: 0;
+}
+
+.ppseries-manage-search {
+    flex: 0 1 auto;
+}
+
+.ppseries-manage-search input[type="search"] {
+    flex: 0 1 200px;
+    min-width: 0;
+    width: 200px;
+}
+
+.ppseries-manage-search .button,
+.ppseries-manage-filter .button {
+    flex: 0 0 auto;
+}
+
+.ppseries-manage-filter select {
+    max-width: none;
+    min-width: 0;
+}
+
 @media screen and (max-width: 782px){
     
     .pp-series-publisher-wrap .has-right-sidebar #post-body-content,
     .pp-series-publisher-wrap .has-right-sidebar .inner-sidebar,
     .pp-series-publisher-wrap .inner-sidebar #side-sortables {
+        width: 100%;
+    }
+
+    .ppseries-manage-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .ppseries-manage-search {
+        flex-basis: auto;
+        width: 100%;
+    }
+
+    .ppseries-manage-filter select {
+        flex: 1 1 auto;
+    }
+}
+
+/* Keep the Manage Series headers visible and its expanded rows full-width on small screens. */
+@media screen and (max-width: 782px) {
+    .im_category_list.wp-list-table,
+    .im_category_list.wp-list-table thead,
+    .im_category_list.wp-list-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .im_category_list.wp-list-table thead tr {
+        display: flex;
+        flex-wrap: nowrap;
+        width: 100%;
+    }
+
+    .im_category_list.wp-list-table thead th {
+        box-sizing: border-box;
+        display: block;
+        flex: 1 1 0;
+        min-width: 0;
+        width: auto;
+    }
+
+    .im_category_list.wp-list-table tbody tr {
+        width: 100%;
+    }
+
+    .im_category_list.wp-list-table tbody td.column-primary,
+    .im_category_list.wp-list-table tbody td.column-primary ~ td {
+        box-sizing: border-box;
+        flex: 0 0 100%;
+        min-width: 0;
         width: 100%;
     }
 }

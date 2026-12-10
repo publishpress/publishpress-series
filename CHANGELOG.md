@@ -1,5 +1,19 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+[3.2.1] - 09 Dec, 2026
+
+* Added: "Order by title" button in Order Tools on the Series Order screen, with natural sorting so "Chapter 2" comes before "Chapter 10" #1303
+* Added: Search box and a published-posts filter on the Manage Series screen #1294
+* Added: Unpublish Series box on the Publish Series screen, as the FAQ describes. Unpublished posts keep their series order #1310
+* Changed: The Classic Editor Series box loads 20 series at a time, searches all series as you type and has a "Load more series" button, so it stays fast on sites with many series #1298
+* Changed: On the Series screen the Move up and Move down buttons are in their own Move column. The Description and ID columns are hidden by default and can be shown in Screen Options #1296 #1297
+* Changed: Update terser and cross-spawn, and rebuild the JavaScript files #1308 #1309
+* Fixed: The Series Table of Contents widget could not be saved again after the first save #1292
+* Fixed: Reordering series on page 2 or later reused the order numbers of page 1 #1306
+* Fixed: Move up and Move down buttons appeared in the checkbox column on the Series and Series Categories screens #1304
+* Fixed: The Manage Series table had no row toggle on small screens, so its links could not be reached #1290
+* Fixed: Series MCP abilities offered no block or post type choices when another plugin loaded the Abilities registry early #1301
+
 [3.2.0] - 12 Nov, 2026
 
 * Added: Private MCP abilities for PublishPress Hub to read and manage series, Series Categories, post membership and order, layouts and settings, with the same permissions as the Series screens #1272

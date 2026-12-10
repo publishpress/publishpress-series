@@ -3,7 +3,7 @@ Contributors: nerrad
 Donate link:https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=7871313
 Tags: category, series, organize, mass publish, post, taxonomy, issues, magazine
 Requires at least: 3.7
-Tested up to: 3.7
+Tested up to: 7.2
 Stable Tag: 2.2.4
 License: GPLv2 or later
 

@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-04-24T07:56:49+00:00\n"
-"PO-Revision-Date: 2026-11-12 15:42+0000\n"
+"PO-Revision-Date: 2026-12-09 15:50+0000\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: organize-series\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
@@ -41,7 +41,7 @@ msgstr ""
 
 #: orgSeries.php:7
 #: includes-core/Mcp/bootstrap.php:15
-#: orgSeries-admin.php:190
+#: orgSeries-admin.php:278
 #. Author of the plugin
 msgid "PublishPress"
 msgstr "PublishPress"
@@ -52,8 +52,8 @@ msgid "https://publishpress.com/"
 msgstr "https://publishpress.com/"
 
 #: addons/grouping/legacy-includes.php:306
-#: addons/grouping/legacy-includes.php:868
 #: addons/grouping/legacy-includes.php:869
+#: addons/grouping/legacy-includes.php:870
 msgid "Search Series Categories"
 msgstr "Caută Categorii de Serii"
 
@@ -62,7 +62,7 @@ msgid "Popular Series Categories"
 msgstr "Categorii de Serii Populare"
 
 #: addons/grouping/legacy-includes.php:308
-#: addons/grouping/legacy-includes.php:865
+#: addons/grouping/legacy-includes.php:866
 msgid "All Series Categories"
 msgstr "Toate Categorii de Serii"
 
@@ -83,18 +83,18 @@ msgid "New Series Category"
 msgstr "Nouă Categoria de Serii"
 
 #: addons/grouping/legacy-includes.php:313
-#: addons/grouping/legacy-includes.php:589
-#: addons/grouping/legacy-includes.php:675
-#: addons/grouping/legacy-includes.php:791
-#: addons/grouping/legacy-includes.php:834
-#: addons/grouping/legacy-includes.php:856
-#: addons/grouping/legacy-includes.php:873
-#: addons/grouping/legacy-includes.php:919
+#: addons/grouping/legacy-includes.php:590
+#: addons/grouping/legacy-includes.php:676
+#: addons/grouping/legacy-includes.php:792
+#: addons/grouping/legacy-includes.php:835
+#: addons/grouping/legacy-includes.php:857
+#: addons/grouping/legacy-includes.php:874
+#: addons/grouping/legacy-includes.php:920
 #: assets/js/publishpress-series-blocks.js:183
 msgid "Series Categories"
 msgstr "Categorii de Serii"
 
-#: addons/grouping/legacy-includes.php:681
+#: addons/grouping/legacy-includes.php:682
 msgid ""
 "Delete all \"Series Categories\" data from the database when deleting the "
 "plugin."
@@ -102,21 +102,22 @@ msgstr ""
 "Șterge toate datele \"Categorii de Serii\" din baza de date atunci când "
 "ștergi pluginul."
 
-#: addons/grouping/legacy-includes.php:746
+#: addons/grouping/legacy-includes.php:747
 msgid "View all Series Categories"
 msgstr "Vizualizați toate categoriile de serii"
 
-#: addons/grouping/legacy-includes.php:764
+#: addons/grouping/legacy-includes.php:765
 msgid "Filter by Series Category"
 msgstr "Filtrați după categoria de serie"
 
-#: addons/grouping/legacy-includes.php:766
+#: addons/grouping/legacy-includes.php:767
 #: addons/publisher/series-part-post-table.php:396
 #: addons/publisher/series-publish-post-table.php:196
+#: addons/publisher/series_im_admin_main.php:21
 msgid "Filter"
 msgstr "Filtru"
 
-#: addons/grouping/legacy-includes.php:834
+#: addons/grouping/legacy-includes.php:835
 msgid "Click to toggle"
 msgstr "Click pentru a comuta"
 
@@ -151,8 +152,8 @@ msgstr "parte %1$s din %2$s"
 
 #: addons/post-details/classes/SeriesPostDetailsRenderer.php:505
 #: addons/post-details/includes/class-utilities.php:325
-#: addons/post-navigation/includes/class-utilities.php:210
-#: includes-core/class-blocks.php:843
+#: addons/post-navigation/includes/class-utilities.php:191
+#: includes-core/class-blocks.php:796
 msgid "Sample Series"
 msgstr "Seria Exemplu"
 
@@ -180,7 +181,7 @@ msgstr "Descrierea seriei exemplu."
 #: addons/post-details/includes/class-admin-ui.php:30
 #: inc/settings/tab-post-details.php:44
 #: includes-core/class-blocks.php:155
-#: orgSeries-utility.php:402
+#: orgSeries-utility.php:390
 #: assets/js/publishpress-series-blocks.js:37
 msgid "Post Details"
 msgstr "Detalii Postare"
@@ -342,7 +343,7 @@ msgstr "Alegeți unde să afișați caseta meta în raport cu conținutul"
 #: addons/post-details/includes/class-fields.php:132
 #: inc/settings/tab-post-details.php:90
 #: inc/settings/tab-post-details.php:92
-#: includes-core/Mcp/Settings.php:104
+#: includes-core/Mcp/Settings.php:109
 msgid "Hide on archive screens"
 msgstr "Ascunde pe ecranele de arhivă"
 
@@ -519,7 +520,7 @@ msgstr "Detalii Postare Serii"
 
 #: addons/post-details/includes/class-post-type.php:28
 #: addons/post-navigation/includes/class-post-type.php:28
-#: orgSeries-admin.php:417
+#: orgSeries-admin.php:525
 #: orgSeries-setup.php:233
 msgid "Add New"
 msgstr "Adaugă Nou"
@@ -561,7 +562,7 @@ msgid "Create a series to preview the post details."
 msgstr "Creează o serie pentru a previzualiza detaliile postării."
 
 #: addons/post-details/includes/class-utilities.php:361
-#: includes-core/class-blocks.php:878
+#: includes-core/class-blocks.php:831
 #. translators: %d: Sample post number.
 #, php-format
 msgid "Sample Series Post %d"
@@ -979,12 +980,15 @@ msgid "Title"
 msgstr "Titlu"
 
 #: addons/post-list-box/classes/PostListBoxFields.php:562
-#: addons/publisher/series_im_admin_main.php:10
-#: addons/publisher/series_issue_manager.php:1120
-#: addons/publisher/series_issue_manager.php:1190
-#: orgSeries-admin.php:372
-#: orgSeries-manage.php:337
-#: orgSeries-manage.php:347
+#: addons/publisher/series_im_admin_main.php:30
+#: addons/publisher/series_im_admin_main.php:42
+#: addons/publisher/series_issue_manager.php:1246
+#: addons/publisher/series_issue_manager.php:1316
+#: orgSeries-admin.php:123
+#: orgSeries-admin.php:460
+#: orgSeries-manage.php:368
+#: orgSeries-manage.php:378
+#. translators: %1$s: Series name.
 msgid "Series Order"
 msgstr "Ordinea seriei"
 
@@ -993,21 +997,21 @@ msgid "Choose the field used to sort posts"
 msgstr "Alege câmpul utilizat pentru sortarea postărilor"
 
 #: addons/post-list-box/classes/PostListBoxFields.php:570
-#: orgSeries-manage.php:62
-#: orgSeries-manage.php:141
-#: orgSeries-manage.php:371
+#: orgSeries-manage.php:76
+#: orgSeries-manage.php:156
+#: orgSeries-manage.php:402
 msgid "Order"
 msgstr "Ordine"
 
 #: addons/post-list-box/classes/PostListBoxFields.php:574
 #: inc/settings/tab-legacy.php:122
-#: orgSeries-widgets.php:350
+#: orgSeries-widgets.php:351
 msgid "Ascending"
 msgstr "Ascendent"
 
 #: addons/post-list-box/classes/PostListBoxFields.php:575
 #: inc/settings/tab-legacy.php:123
-#: orgSeries-widgets.php:349
+#: orgSeries-widgets.php:350
 msgid "Descending"
 msgstr "Descendent"
 
@@ -1122,7 +1126,7 @@ msgstr "shortcode pentru căsuța listei de postări"
 #: addons/post-list-box/includes/class-post-type.php:27
 #: inc/settings/tab-post-list-box.php:44
 #: includes-core/class-blocks.php:148
-#: orgSeries-utility.php:401
+#: orgSeries-utility.php:389
 #: assets/js/publishpress-series-blocks.js:30
 msgid "Post List Boxes"
 msgstr "Cutiile Listă Postări"
@@ -1241,7 +1245,7 @@ msgstr "Secțiunile Listă Postări"
 
 #: addons/post-list-box/includes/class-admin-ui.php:709
 #: addons/post-navigation/includes/class-admin-ui.php:419
-#: orgSeries-manage.php:409
+#: orgSeries-manage.php:440
 msgid "Select Image"
 msgstr "Selectați Imaginea"
 
@@ -1407,7 +1411,7 @@ msgstr "Navigare ascunsă (seria are doar o postare)"
 #: addons/post-navigation/classes/PostNavigationRenderer.php:475
 #: addons/post-navigation/classes/PostNavigationRenderer.php:527
 #: addons/post-navigation/classes/PostNavigationRenderer.php:581
-#: addons/post-navigation/includes/class-utilities.php:85
+#: addons/post-navigation/includes/class-utilities.php:66
 msgid "Series Home"
 msgstr "Acasă Seria"
 
@@ -1415,7 +1419,7 @@ msgstr "Acasă Seria"
 #: addons/post-navigation/classes/PostNavigationRenderer.php:501
 #: addons/post-navigation/includes/class-fields.php:145
 #: addons/post-navigation/includes/class-fields.php:166
-#: addons/post-navigation/includes/class-utilities.php:63
+#: addons/post-navigation/includes/class-utilities.php:44
 msgid "Previous"
 msgstr "Anterior"
 
@@ -1423,7 +1427,7 @@ msgstr "Anterior"
 #: addons/post-navigation/classes/PostNavigationRenderer.php:555
 #: addons/post-navigation/includes/class-fields.php:260
 #: addons/post-navigation/includes/class-fields.php:281
-#: addons/post-navigation/includes/class-utilities.php:74
+#: addons/post-navigation/includes/class-utilities.php:55
 msgid "Next"
 msgstr "Următor"
 
@@ -1446,7 +1450,7 @@ msgstr "Prima postare în serie:"
 #: addons/post-navigation/includes/class-admin-ui.php:30
 #: inc/settings/tab-post-navigation.php:44
 #: includes-core/class-blocks.php:162
-#: orgSeries-utility.php:403
+#: orgSeries-utility.php:391
 #: assets/js/publishpress-series-blocks.js:44
 msgid "Post Navigation"
 msgstr "Navigare Postare"
@@ -1935,7 +1939,7 @@ msgstr "Creează o serie pentru a previzualiza navigarea."
 msgid "Create posts in a series to preview the navigation."
 msgstr "Creează postări într-o serie pentru a previzualiza navigarea."
 
-#: addons/post-navigation/includes/class-utilities.php:212
+#: addons/post-navigation/includes/class-utilities.php:193
 msgid "Sample series for preview purposes"
 msgstr "Serie exemplu pentru scopuri de previzualizare"
 
@@ -2047,58 +2051,93 @@ msgid "All Categories"
 msgstr "Toate Categoriile"
 
 #: addons/publisher/series_im_admin_main.php:4
-#: addons/publisher/series_issue_manager.php:895
+#: addons/publisher/series_issue_manager.php:948
 #: inc/settings/settings-validation.php:96
 msgid "Manage Series"
 msgstr "Gestionează Seriile"
 
-#: addons/publisher/series_im_admin_main.php:9
-#: orgSeries-admin.php:431
+#: addons/publisher/series_im_admin_main.php:10
+#: addons/publisher/series_im_admin_main.php:12
+#: inc/settings/settings-validation.php:89
+#: orgSeries-setup.php:286
+msgid "Search Series"
+msgstr "Căutați Serii"
+
+#: addons/publisher/series_im_admin_main.php:15
+msgid "Filter by post count"
+msgstr "Filtrați după numărul de articole"
+
+#: addons/publisher/series_im_admin_main.php:17
+msgid "All series"
+msgstr "Toate seriile"
+
+#: addons/publisher/series_im_admin_main.php:18
+msgid "Series with published posts"
+msgstr "Serii cu articole publicate"
+
+#: addons/publisher/series_im_admin_main.php:19
+msgid "Series with no published posts"
+msgstr "Serii fără articole publicate"
+
+#: addons/publisher/series_im_admin_main.php:29
+#: orgSeries-admin.php:539
 #: assets/js/publishpress-series-blocks.js:138
 msgid "Series"
 msgstr "Serii"
 
-#: addons/publisher/series_im_admin_main.php:12
-#: addons/publisher/series_issue_manager.php:1063
-#: addons/publisher/series_issue_manager.php:1110
+#: addons/publisher/series_im_admin_main.php:32
+#: addons/publisher/series_im_admin_main.php:46
+#: addons/publisher/series_issue_manager.php:1143
+#: addons/publisher/series_issue_manager.php:1190
 msgid "Publish Series"
 msgstr "Publică Seria"
 
-#: addons/publisher/series_im_admin_main.php:14
+#: addons/publisher/series_im_admin_main.php:34
+#: addons/publisher/series_im_admin_main.php:50
 msgid "Front View"
 msgstr "Vedere Frontală"
 
-#: addons/publisher/series_im_admin_main.php:21
+#: addons/publisher/series_im_admin_main.php:41
 #. translators: %1$s: Series name.
 #, php-format
 msgid "Edit the status of %1$s"
 msgstr "Editează starea lui %1$s"
 
-#: addons/publisher/series_im_admin_main.php:23
+#: addons/publisher/series_im_admin_main.php:41
+#. translators: %1$s: Series name.
+msgid "Show more details"
+msgstr "Afișați mai multe detalii"
+
+#: addons/publisher/series_im_admin_main.php:43
 msgid "Series order"
 msgstr "Ordinea seriei"
 
-#: addons/publisher/series_im_admin_main.php:27
+#: addons/publisher/series_im_admin_main.php:47
 msgid "Publish or schedule posts"
 msgstr "Publicați sau programați postări"
 
-#: addons/publisher/series_im_admin_main.php:31
+#: addons/publisher/series_im_admin_main.php:51
 msgid "View series in frontend"
 msgstr "Vizualizați seriile în frontend"
 
-#: addons/publisher/series_im_admin_main.php:40
+#: addons/publisher/series_im_admin_main.php:62
+#: orgSeries-admin.php:119
+msgid "No series found."
+msgstr "Nu a fost găsită nicio serie."
+
+#: addons/publisher/series_im_admin_main.php:64
 msgid "You have no series available."
 msgstr "Nu aveți serii disponibile."
 
-#: addons/publisher/series_im_admin_main.php:40
+#: addons/publisher/series_im_admin_main.php:64
 msgid "Add new Series."
 msgstr "Adăugați o nouă serie."
 
-#: addons/publisher/series_issue_manager.php:344
+#: addons/publisher/series_issue_manager.php:395
 msgid "Create as unpublished:"
 msgstr "Creează ca nepublicat:"
 
-#: addons/publisher/series_issue_manager.php:347
+#: addons/publisher/series_issue_manager.php:398
 msgid ""
 "When checked, all posts you assign to this series will remain unpublished "
 "until you publish the entire series."
@@ -2106,146 +2145,178 @@ msgstr ""
 "Când este bifat, toate postările pe care le atribuiți acestei serii vor "
 "rămâne nepublicate până când publicați întreaga serie."
 
-#: addons/publisher/series_issue_manager.php:427
+#: addons/publisher/series_issue_manager.php:478
 msgid "The posts in your series were successfully unpublished."
 msgstr "Postările din seria dvs. au fost nepublicate cu succes."
 
-#: addons/publisher/series_issue_manager.php:436
-#: addons/publisher/series_issue_manager.php:647
+#: addons/publisher/series_issue_manager.php:487
+#: addons/publisher/series_issue_manager.php:698
 msgid "Congratulations. Your series order was updated successfully."
 msgstr "Felicitări. Ordinea seriei dvs. a fost actualizată cu succes."
 
-#: addons/publisher/series_issue_manager.php:444
-#: addons/publisher/series_issue_manager.php:462
+#: addons/publisher/series_issue_manager.php:495
+#: addons/publisher/series_issue_manager.php:513
 msgid "Congratulations. Your posts were published successfully."
 msgstr "Felicitări. Postările dvs. au fost publicate cu succes."
 
-#: addons/publisher/series_issue_manager.php:453
+#: addons/publisher/series_issue_manager.php:504
 msgid "Post moved to the Trash."
 msgstr "Postare mutată în Coș."
 
-#: addons/publisher/series_issue_manager.php:470
+#: addons/publisher/series_issue_manager.php:521
 msgid "Congratulations. Your posts were scheduled successfully."
 msgstr "Felicitări. Postările dvs. au fost programate cu succes."
 
-#: addons/publisher/series_issue_manager.php:514
+#: addons/publisher/series_issue_manager.php:565
 msgid "Published"
 msgstr "Publicat"
 
-#: addons/publisher/series_issue_manager.php:517
+#: addons/publisher/series_issue_manager.php:568
 msgid "Scheduled"
 msgstr "Programat"
 
-#: addons/publisher/series_issue_manager.php:520
+#: addons/publisher/series_issue_manager.php:571
 msgid "Last Modified"
 msgstr "Ultima modificare"
 
-#: addons/publisher/series_issue_manager.php:538
+#: addons/publisher/series_issue_manager.php:589
 #. translators: 1: Post date, 2: Post time.
 #, php-format
 msgid "%1$s at %2$s"
 msgstr "%1$s la %2$s"
 
-#: addons/publisher/series_issue_manager.php:569
+#: addons/publisher/series_issue_manager.php:620
 msgid "Sorry, you are not allowed to perform this action."
 msgstr "Ne pare rău, nu aveți permisiunea de a efectua această acțiune."
 
-#: addons/publisher/series_issue_manager.php:894
+#: addons/publisher/series_issue_manager.php:947
 msgid "Manage Series Issues"
 msgstr "Gestionați problemele seriei"
 
-#: addons/publisher/series_issue_manager.php:913
-#: orgSeries-manage.php:117
+#: addons/publisher/series_issue_manager.php:966
+#: orgSeries-manage.php:132
 msgid "Move up"
 msgstr "Mutare în sus"
 
-#: addons/publisher/series_issue_manager.php:914
-#: orgSeries-manage.php:118
+#: addons/publisher/series_issue_manager.php:967
+#: orgSeries-manage.php:133
 msgid "Move down"
 msgstr "Mutare în jos"
 
-#: addons/publisher/series_issue_manager.php:916
-#: orgSeries-manage.php:120
+#: addons/publisher/series_issue_manager.php:969
+#: orgSeries-manage.php:135
 #. translators: %s: post title
 #. translators: %s: term name
 #, php-format
 msgid "Move up: %s"
 msgstr "Mută în sus: %s"
 
-#: addons/publisher/series_issue_manager.php:918
-#: orgSeries-manage.php:122
+#: addons/publisher/series_issue_manager.php:971
+#: orgSeries-manage.php:137
 #. translators: %s: post title
 #. translators: %s: term name
 #, php-format
 msgid "Move down: %s"
 msgstr "Mută în jos: %s"
 
-#: addons/publisher/series_issue_manager.php:920
-#: orgSeries-manage.php:124
+#: addons/publisher/series_issue_manager.php:973
+#: orgSeries-manage.php:139
 #. translators: 1: post title, 2: new position, 3: total number of posts
 #. translators: 1: term name, 2: new position, 3: number of rows
 #, php-format
 msgid "%1$s moved to position %2$d of %3$d."
 msgstr "%1$s a fost mutat în poziția %2$d din %3$d."
 
-#: addons/publisher/series_issue_manager.php:921
+#: addons/publisher/series_issue_manager.php:974
 msgid "Order changed. Save to keep the new order."
 msgstr "Ordinea a fost schimbată. Salvează pentru a păstra noua ordine."
 
-#: addons/publisher/series_issue_manager.php:935
-#: addons/publisher/series_issue_manager.php:947
+#: addons/publisher/series_issue_manager.php:988
+#: addons/publisher/series_issue_manager.php:1000
 msgid "Number of items per page"
 msgstr "Numărul de elemente pe pagină"
 
-#: addons/publisher/series_issue_manager.php:1003
+#: addons/publisher/series_issue_manager.php:1083
 msgid "Publishing Series:"
 msgstr "Publicarea seriei:"
 
-#: addons/publisher/series_issue_manager.php:1010
+#: addons/publisher/series_issue_manager.php:1090
 #. translators: %s: search keywords
 #, php-format
 msgid "Search results for &#8220;%s&#8221;"
 msgstr "Rezultatele căutării pentru &#8220;%s&#8221;"
 
-#: addons/publisher/series_issue_manager.php:1025
+#: addons/publisher/series_issue_manager.php:1105
 msgid "Search"
 msgstr "Căutare"
 
-#: addons/publisher/series_issue_manager.php:1078
+#: addons/publisher/series_issue_manager.php:1158
 msgid "Publication Date/Time:"
 msgstr "Data/Ora publicării:"
 
-#: addons/publisher/series_issue_manager.php:1089
+#: addons/publisher/series_issue_manager.php:1169
 msgid "Month"
 msgstr "Lună"
 
-#: addons/publisher/series_issue_manager.php:1098
+#: addons/publisher/series_issue_manager.php:1178
 msgid "Day"
 msgstr "Zi"
 
-#: addons/publisher/series_issue_manager.php:1099
+#: addons/publisher/series_issue_manager.php:1179
 msgid "Year"
 msgstr "An"
 
-#: addons/publisher/series_issue_manager.php:1100
+#: addons/publisher/series_issue_manager.php:1180
 msgid "Hour"
 msgstr "Oră"
 
-#: addons/publisher/series_issue_manager.php:1101
+#: addons/publisher/series_issue_manager.php:1181
 msgid "Minute"
 msgstr "Minut"
 
-#: addons/publisher/series_issue_manager.php:1135
-#: addons/publisher/series_issue_manager.php:1205
-#: addons/publisher/series_issue_manager.php:1342
+#: addons/publisher/series_issue_manager.php:1206
+#: addons/publisher/series_issue_manager.php:1233
+msgid "Unpublish Series"
+msgstr "Anulați publicarea seriei"
+
+#: addons/publisher/series_issue_manager.php:1209
+msgid ""
+"Move all published and scheduled posts in this series back to Pending "
+"Review?"
+msgstr ""
+"Mutați toate articolele publicate și programate din această serie înapoi la "
+"„În așteptarea revizuirii”?"
+
+#: addons/publisher/series_issue_manager.php:1220
+#. translators: %d: number of posts
+#, php-format
+msgid ""
+"Move %d published or scheduled post in this series back to Pending Review. "
+"Its series order is kept."
+msgid_plural ""
+"Move %d published or scheduled posts in this series back to Pending Review. "
+"Their series order is kept."
+msgstr[0] ""
+"Mutați %d articol publicat sau programat din această serie înapoi la „În "
+"așteptarea revizuirii”. Ordinea sa în serie se păstrează."
+msgstr[1] ""
+"Mutați %d articole publicate sau programate din această serie înapoi la „În "
+"așteptarea revizuirii”. Ordinea lor în serie se păstrează."
+msgstr[2] ""
+"Mutați %d articole publicate sau programate din această serie înapoi la „În "
+"așteptarea revizuirii”. Ordinea în serie a acestora se păstrează."
+
+#: addons/publisher/series_issue_manager.php:1261
+#: addons/publisher/series_issue_manager.php:1331
+#: addons/publisher/series_issue_manager.php:1478
 msgid "Update Order"
 msgstr "Actualizați ordinea"
 
-#: addons/publisher/series_issue_manager.php:1162
+#: addons/publisher/series_issue_manager.php:1288
 msgid "Series Order:"
 msgstr "Ordinea seriei:"
 
-#: addons/publisher/series_issue_manager.php:1165
+#: addons/publisher/series_issue_manager.php:1291
 msgid ""
 "Drag the post names into the order you want them to be in the series, from "
 "the first part to the last part."
@@ -2253,31 +2324,35 @@ msgstr ""
 "Trage numele postărilor în ordinea dorită pentru serie, de la prima parte "
 "la ultima parte."
 
-#: addons/publisher/series_issue_manager.php:1177
+#: addons/publisher/series_issue_manager.php:1303
 msgid "Search Posts"
 msgstr "Caută postări"
 
-#: addons/publisher/series_issue_manager.php:1215
+#: addons/publisher/series_issue_manager.php:1341
 msgid "Order Tools"
 msgstr "Instrumente de Ordine"
 
-#: addons/publisher/series_issue_manager.php:1219
-msgid "Automatically reorder this series by publication date."
-msgstr "Reordonează automat această serie după data publicării."
+#: addons/publisher/series_issue_manager.php:1345
+msgid "Automatically reorder this series by publication date or title."
+msgstr "Reordonați automat această serie după data publicării sau după titlu."
 
-#: addons/publisher/series_issue_manager.php:1227
+#: addons/publisher/series_issue_manager.php:1353
 msgid "Order by publication date: Oldest first"
 msgstr "Ordine după data publicării: Cele mai vechi primele"
 
-#: addons/publisher/series_issue_manager.php:1237
+#: addons/publisher/series_issue_manager.php:1363
 msgid "Order by publication date: Newest first"
 msgstr "Ordine după data publicării: Cele mai noi primele"
 
-#: addons/publisher/series_issue_manager.php:1262
+#: addons/publisher/series_issue_manager.php:1373
+msgid "Order by title"
+msgstr "Ordonează după titlu"
+
+#: addons/publisher/series_issue_manager.php:1398
 msgid "Unpublished posts in series:"
 msgstr "Postări nepublicate în serie:"
 
-#: addons/publisher/series_issue_manager.php:1265
+#: addons/publisher/series_issue_manager.php:1401
 msgid ""
 "When these posts are published, they will be added after the last current "
 "post in the series."
@@ -2285,15 +2360,15 @@ msgstr ""
 "Când aceste postări vor fi publicate, ele vor fi adăugate după ultima "
 "postare curentă din serie."
 
-#: addons/publisher/series_issue_manager.php:1302
+#: addons/publisher/series_issue_manager.php:1438
 msgid "Unpublished Posts"
 msgstr "Postări nepublicate"
 
-#: addons/publisher/series_issue_manager.php:1317
+#: addons/publisher/series_issue_manager.php:1453
 msgid "Publish Unpublished Posts"
 msgstr "Publicați postările nepublicate"
 
-#: addons/publisher/series_issue_manager.php:1327
+#: addons/publisher/series_issue_manager.php:1463
 msgid "Unpublished Series Order"
 msgstr "Ordinea seriilor nepublicate"
 
@@ -2566,11 +2641,6 @@ msgstr "Actualizarea seriei a fost finalizată."
 #, php-format
 msgid "Series order sync completed. %d posts updated."
 msgstr "Sincronizarea ordinii seriei a fost finalizată. %d postări actualizate."
-
-#: inc/settings/settings-validation.php:89
-#: orgSeries-setup.php:286
-msgid "Search Series"
-msgstr "Căutați Serii"
 
 #: inc/settings/settings-validation.php:90
 #: orgSeries-setup.php:287
@@ -2958,7 +3028,7 @@ msgid "Alphabetical Z-A"
 msgstr "Alfabetică Z-A"
 
 #: inc/settings/tab-metabox.php:38
-#: includes-core/Mcp/Settings.php:105
+#: includes-core/Mcp/Settings.php:110
 msgid "Show \"Add New\""
 msgstr "Afişaţi \"Adaugă Nou\""
 
@@ -2967,7 +3037,7 @@ msgid "Show Add New"
 msgstr "Arată Adaugă Nou"
 
 #: inc/settings/tab-metabox.php:42
-#: includes-core/Mcp/Settings.php:106
+#: includes-core/Mcp/Settings.php:111
 msgid "Show \"Post title in widget\""
 msgstr "Afişaţi \"Titlul postării în widget\""
 
@@ -2999,12 +3069,12 @@ msgstr "Ca în Şablon"
 
 #: inc/settings/tab-post-details.php:50
 #: inc/settings/tab-post-details.php:51
-#: includes-core/Mcp/Settings.php:91
+#: includes-core/Mcp/Settings.php:96
 msgid "Display Series Post Details?"
 msgstr "Afişaţi Detalii Postare Seriei?"
 
 #: inc/settings/tab-post-details.php:55
-#: includes-core/Mcp/Settings.php:93
+#: includes-core/Mcp/Settings.php:98
 msgid "Post Details Selection"
 msgstr "Selecţie Detalii Postare"
 
@@ -3022,7 +3092,7 @@ msgid "Loading…"
 msgstr "Se încarcă…"
 
 #: inc/settings/tab-post-details.php:65
-#: includes-core/Mcp/Settings.php:96
+#: includes-core/Mcp/Settings.php:101
 msgid "Post Details Position"
 msgstr "Poziţie Detalii Postare"
 
@@ -3059,7 +3129,7 @@ msgid "Display Post List Boxes?"
 msgstr "Afișați Casetele Listă Postări?"
 
 #: inc/settings/tab-post-list-box.php:55
-#: includes-core/Mcp/Settings.php:92
+#: includes-core/Mcp/Settings.php:97
 msgid "Post List Boxes Selection"
 msgstr "Selecția Casetelor Listă Postări"
 
@@ -3069,7 +3139,7 @@ msgid "Edit this box"
 msgstr "Editează această casetă"
 
 #: inc/settings/tab-post-list-box.php:65
-#: includes-core/Mcp/Settings.php:95
+#: includes-core/Mcp/Settings.php:100
 msgid "Post List Box Position"
 msgstr "Poziția Casetei Listă Postări"
 
@@ -3104,17 +3174,17 @@ msgstr "Configurează afișarea Navigării Seriei afișate pe postări dintr-o s
 
 #: inc/settings/tab-post-navigation.php:50
 #: inc/settings/tab-post-navigation.php:51
-#: includes-core/Mcp/Settings.php:90
+#: includes-core/Mcp/Settings.php:95
 msgid "Display Series Navigation?"
 msgstr "Afișați Navigarea Seriei?"
 
 #: inc/settings/tab-post-navigation.php:55
-#: includes-core/Mcp/Settings.php:94
+#: includes-core/Mcp/Settings.php:99
 msgid "Navigation Selection"
 msgstr "Selecția Navigării"
 
 #: inc/settings/tab-post-navigation.php:65
-#: includes-core/Mcp/Settings.php:97
+#: includes-core/Mcp/Settings.php:102
 msgid "Navigation Position"
 msgstr "Poziția Navigării"
 
@@ -3124,19 +3194,19 @@ msgstr "Șablon Navigare"
 
 #: inc/settings/tab-post-navigation.php:85
 #: inc/settings/tab-post-navigation.php:86
-#: includes-core/Mcp/Settings.php:98
+#: includes-core/Mcp/Settings.php:103
 msgid "Next Post Text"
 msgstr "Text Următoarei Postări"
 
 #: inc/settings/tab-post-navigation.php:90
 #: inc/settings/tab-post-navigation.php:91
-#: includes-core/Mcp/Settings.php:99
+#: includes-core/Mcp/Settings.php:104
 msgid "Previous Post Text"
 msgstr "Text Postării Anterioare"
 
 #: inc/settings/tab-post-navigation.php:95
 #: inc/settings/tab-post-navigation.php:96
-#: includes-core/Mcp/Settings.php:100
+#: includes-core/Mcp/Settings.php:105
 msgid "First Post Text"
 msgstr "Textul primului post"
 
@@ -3146,7 +3216,7 @@ msgid "Post Types"
 msgstr "Post Types"
 
 #: inc/settings/tab-post-types.php:13
-#: inc/utility-functions.php:883
+#: inc/utility-functions.php:886
 msgid "Custom Post Type Support"
 msgstr "Suport pentru tipuri de post personalizate"
 
@@ -3181,7 +3251,7 @@ msgstr ""
 "afișare."
 
 #: inc/settings/tab-series-category.php:30
-#: includes-core/Mcp/Settings.php:102
+#: includes-core/Mcp/Settings.php:107
 msgid "Series Categories URL Base:"
 msgstr "Bază URL pentru Categoriile de Serii:"
 
@@ -3194,7 +3264,7 @@ msgstr ""
 "îl schimbi, vechile URL-uri vor fi redirecționate către noua bază."
 
 #: inc/settings/tab-series-category.php:40
-#: includes-core/Mcp/Settings.php:103
+#: includes-core/Mcp/Settings.php:108
 msgid "Series Categories Archive Template:"
 msgstr "Șablon arhivă Categoriile de Serii:"
 
@@ -3243,7 +3313,7 @@ msgstr ""
 "\"Series\"."
 
 #: inc/settings/tab-taxonomy.php:32
-#: includes-core/Mcp/Settings.php:101
+#: includes-core/Mcp/Settings.php:106
 msgid "Series Taxonomy Slug:"
 msgstr "Slug-ul Taxonomiei Serie:"
 
@@ -3293,35 +3363,39 @@ msgstr "Ne pare rău, nu s-au găsit rezultate."
 msgid "Series navigation"
 msgstr "Navigarea în serie"
 
-#: inc/utility-functions.php:883
+#: inc/utility-functions.php:886
 msgid "Allow custom post types to be used with PublishPress Series."
 msgstr "Permite utilizarea tipurilor de post personalizate cu PublishPress Series."
 
-#: inc/utility-functions.php:884
+#: inc/utility-functions.php:887
 msgid "Shortcodes"
 msgstr "Coduri scurte"
 
-#: inc/utility-functions.php:884
+#: inc/utility-functions.php:887
 msgid "Provides shortcodes to display series information."
 msgstr "Oferă coduri scurte pentru a afișa informațiile despre serii."
 
-#: inc/utility-functions.php:885
+#: inc/utility-functions.php:888
 msgid "Extra Tokens"
 msgstr "Tokeni suplimentari"
 
-#: inc/utility-functions.php:885
+#: inc/utility-functions.php:888
 msgid "Provides extra tokens to customize the output of series information."
 msgstr ""
 "Oferă tokeni suplimentari pentru a personaliza ieșirea informațiilor despre "
 "serii."
 
-#: inc/utility-functions.php:886
+#: inc/utility-functions.php:889
 msgid "Multiple Series"
 msgstr "Serii multiple"
 
-#: inc/utility-functions.php:886
+#: inc/utility-functions.php:889
 msgid "Allows authors to add posts to more than one series."
 msgstr "Permite autorilor să adauge postări la mai mult de o serie."
+
+#: inc/utility-functions.php:907
+msgid "(opens in a new tab)"
+msgstr "(se deschide într-un tab nou)"
 
 #: inc/welcome/welcome-panel.php:93
 msgid "Welcome panel dismissed."
@@ -3388,7 +3462,7 @@ msgstr "Lista Serii"
 msgid "Display a customizable list of Series or Series Categories."
 msgstr "Afișați o listă personalizabilă de Serii sau Categorii de Serii."
 
-#: includes-core/class-blocks.php:439
+#: includes-core/class-blocks.php:392
 #. translators: %s: Number of series.
 #, php-format
 msgid "%s series"
@@ -3397,7 +3471,7 @@ msgstr[0] "%s serii"
 msgstr[1] "%s serii"
 msgstr[2] ""
 
-#: includes-core/class-blocks.php:445
+#: includes-core/class-blocks.php:398
 #. translators: %s: Number of posts.
 #, php-format
 msgid "%s post"
@@ -3406,49 +3480,49 @@ msgstr[0] "%s post"
 msgstr[1] "%s postări"
 msgstr[2] ""
 
-#: includes-core/class-blocks.php:497
+#: includes-core/class-blocks.php:450
 msgid "Editorial Series"
 msgstr "Seria editorială"
 
-#: includes-core/class-blocks.php:499
-#: includes-core/class-blocks.php:507
-#: includes-core/class-blocks.php:515
+#: includes-core/class-blocks.php:452
+#: includes-core/class-blocks.php:460
+#: includes-core/class-blocks.php:468
 msgid "A sample Series Category description."
 msgstr "O descriere exemplu pentru categoria seriei."
 
-#: includes-core/class-blocks.php:505
+#: includes-core/class-blocks.php:458
 msgid "Magazine Issues"
 msgstr "Numerele revistei"
 
-#: includes-core/class-blocks.php:513
+#: includes-core/class-blocks.php:466
 msgid "Tutorial Collections"
 msgstr "Colecții de tutoriale"
 
-#: includes-core/class-blocks.php:525
+#: includes-core/class-blocks.php:478
 msgid "Alpha Series"
 msgstr "Seria Alpha"
 
-#: includes-core/class-blocks.php:527
-#: includes-core/class-blocks.php:535
-#: includes-core/class-blocks.php:543
+#: includes-core/class-blocks.php:480
+#: includes-core/class-blocks.php:488
+#: includes-core/class-blocks.php:496
 msgid "A sample description for this Series."
 msgstr "O descriere exemplu pentru această serie."
 
-#: includes-core/class-blocks.php:533
+#: includes-core/class-blocks.php:486
 msgid "Bravo Series"
 msgstr "Seria Bravo"
 
-#: includes-core/class-blocks.php:541
+#: includes-core/class-blocks.php:494
 msgid "Charlie Series"
 msgstr "Seria Charlie"
 
-#: includes-core/class-blocks.php:914
+#: includes-core/class-blocks.php:867
 #: assets/js/publishpress-series-blocks.js:60
 msgid "Default layout"
 msgstr "Aspect implicit"
 
-#: includes-core/class-blocks.php:947
-#: orgSeries-widgets.php:427
+#: includes-core/class-blocks.php:900
+#: orgSeries-widgets.php:428
 #: assets/js/publishpress-series-blocks.js:22
 msgid "Current series"
 msgstr "Seria curentă"
@@ -3898,11 +3972,11 @@ msgstr ""
 "Operațiunea nu a putut fi complet confirmată. Citiți obiectul înainte de a "
 "încerca din nou; unele modificări pot fi fost salvate."
 
-#: includes-core/Mcp/Settings.php:79
+#: includes-core/Mcp/Settings.php:84
 msgid "Read Series settings and choices"
 msgstr "Citiți setările și opțiunile Series"
 
-#: includes-core/Mcp/Settings.php:79
+#: includes-core/Mcp/Settings.php:84
 msgid ""
 "Discover native Series Settings: automatic displays, layouts, legacy "
 "templates, category archives, metabox, sorting, uninstall policy and active "
@@ -3915,11 +3989,11 @@ msgstr ""
 "layout-urilor sunt numere întregi. Niciun credential de licență sau cont nu "
 "este returnat."
 
-#: includes-core/Mcp/Settings.php:80
+#: includes-core/Mcp/Settings.php:85
 msgid "Update Series settings"
 msgstr "Actualizați setările Series"
 
-#: includes-core/Mcp/Settings.php:80
+#: includes-core/Mcp/Settings.php:85
 msgid ""
 "Patch the exact keys discovered by get-plugin-settings. Preserve omitted "
 "settings. Read expected_hash first. dry_run previews without saving. Pro "
@@ -3932,11 +4006,11 @@ msgstr ""
 "Pro și ale tipului de postare intră în vigoare la următoarea solicitare. "
 "Migrarea identităților de taxonomy rămâne în administrarea nativă."
 
-#: includes-core/Mcp/Settings.php:89
+#: includes-core/Mcp/Settings.php:94
 msgid "Display Series Post List Boxes?"
 msgstr "Afișați Post List Boxes Series?"
 
-#: includes-core/Mcp/Settings.php:154
+#: includes-core/Mcp/Settings.php:159
 msgid "This text requires unfiltered_html. Use safe post HTML."
 msgstr "Acest text necesită unfiltered_html. Utilizați HTML sigur pentru postări."
 
@@ -3972,148 +4046,176 @@ msgstr "Documentația detaliată este de asemenea disponibilă pe site-ul plugin
 msgid "View Knowledge Base"
 msgstr "Vizualizați Baza de Cunoștințe"
 
-#: orgSeries-admin.php:44
+#: orgSeries-admin.php:45
 msgid "An error occured"
 msgstr "A apărut o eroare"
 
-#: orgSeries-admin.php:48
+#: orgSeries-admin.php:49
 #. translators: %1$s: Number of series migrated.
 #, php-format
 msgid "%1$s series migrated to new taxonomy"
 msgstr "%1$s serii migrate la noua taxonomy"
 
-#: orgSeries-admin.php:103
-msgid "No series found."
-msgstr "Nu a fost găsită nicio serie."
-
 #: orgSeries-admin.php:104
-msgid "1 series found."
-msgstr "1 serie găsită."
-
-#: orgSeries-admin.php:106
-#. translators: %d: number of series matching the search
-#, php-format
-msgid "%d series found."
-msgstr "%d serii găsite."
-
-#: orgSeries-admin.php:107
 msgid "Enter a name for the new series."
 msgstr "Introduceti un nume pentru noua serie."
 
-#: orgSeries-admin.php:143
+#: orgSeries-admin.php:117
+msgid "Searching series…"
+msgstr "Se caută serii…"
+
+#: orgSeries-admin.php:118
+msgid "Could not search series. Please try again."
+msgstr "Nu s-au putut căuta seriile. Încercați din nou."
+
+#: orgSeries-admin.php:120
+msgid "1 series loaded."
+msgstr "1 serie încărcată."
+
+#: orgSeries-admin.php:122
+#. translators: %d: number of series in the current result page
+#, php-format
+msgid "%d series loaded."
+msgstr "%d serie încărcată."
+
+#: orgSeries-admin.php:125
+msgid "Opens in a new tab"
+msgstr "Se deschide într-o filă nouă"
+
+#: orgSeries-admin.php:170
+msgid "Invalid post type."
+msgstr "Tip de articol nevalid."
+
+#: orgSeries-admin.php:176
+msgid "You cannot edit this post."
+msgstr "Nu puteți edita acest articol."
+
+#: orgSeries-admin.php:179
+msgid "You cannot edit this post type."
+msgstr "Nu puteți edita acest tip de articol."
+
+#: orgSeries-admin.php:188
+msgid "Could not search series."
+msgstr "Nu s-au putut căuta seriile."
+
+#: orgSeries-admin.php:231
 msgid "Custom Template"
 msgstr "Șablon personalizat"
 
-#: orgSeries-admin.php:144
+#: orgSeries-admin.php:232
 msgid "Layout options loaded."
 msgstr "Opțiunile de layout au fost încărcate."
 
-#: orgSeries-admin.php:145
+#: orgSeries-admin.php:233
 msgid "Layout options could not be loaded. Reload the page to try again."
 msgstr ""
 "Opțiunile de layout nu au putut fi încărcate. Reîncărcați pagina pentru a "
 "încerca din nou."
 
-#: orgSeries-admin.php:168
+#: orgSeries-admin.php:256
 #. translators: 1: Plugin name wrapped in a strong tag, 2: Five star icons.
 #, php-format
 msgid "If you like %1$s, please leave us a %2$s rating. Thank you!"
 msgstr "Dacă îți place %1$s, te rugăm să ne lași o evaluare de %2$s. Mulțumim!"
 
-#: orgSeries-admin.php:170
+#: orgSeries-admin.php:258
 msgid "five-star"
 msgstr "cinci stele"
 
-#: orgSeries-admin.php:180
+#: orgSeries-admin.php:268
 msgid "About PublishPress Series"
 msgstr "Despre seriile PublishPress"
 
-#: orgSeries-admin.php:180
+#: orgSeries-admin.php:268
 msgid "About"
 msgstr "Despre"
 
-#: orgSeries-admin.php:181
+#: orgSeries-admin.php:269
 msgid "PublishPress Series Documentation"
 msgstr "Documentația Seriilor PublishPress"
 
-#: orgSeries-admin.php:181
+#: orgSeries-admin.php:269
 msgid "Documentation"
 msgstr "Documentație"
 
-#: orgSeries-admin.php:182
+#: orgSeries-admin.php:270
 msgid "Contact the PublishPress team"
 msgstr "Contactați echipa PublishPress"
 
-#: orgSeries-admin.php:182, fuzzy
+#: orgSeries-admin.php:270, fuzzy
 msgid "Contact"
 msgstr "Contact"
 
-#: orgSeries-admin.php:183
+#: orgSeries-admin.php:271
 msgid "Follow PublishPress on Twitter"
 msgstr "Urmăriți PublishPress pe Twitter"
 
-#: orgSeries-admin.php:184
+#: orgSeries-admin.php:272
 msgid "Follow PublishPress on Facebook"
 msgstr "Urmăriți PublishPress pe Facebook"
 
-#: orgSeries-admin.php:206
+#: orgSeries-admin.php:294
 msgid "Select Media"
 msgstr "Selectați Media"
 
-#: orgSeries-admin.php:207
+#: orgSeries-admin.php:295
 msgid "Selected Image:"
 msgstr "Imagine selectată:"
 
-#: orgSeries-admin.php:217
+#: orgSeries-admin.php:305
 msgid "Sorry but you don't have permission to add series"
 msgstr "Ne pare rău, dar nu ai permisiunea de a adăuga serii"
 
-#: orgSeries-admin.php:221
+#: orgSeries-admin.php:309
 msgid "Sorry but security check failed"
 msgstr "Ne pare rău, dar verificarea de securitate a eșuat"
 
-#: orgSeries-admin.php:229
+#: orgSeries-admin.php:317
 msgid "The name you picked isn't sanitizing correctly. Try something different."
 msgstr "Numele pe care l-ai ales nu este sanitizat corect. Încearcă ceva diferit."
 
-#: orgSeries-admin.php:236
+#: orgSeries-admin.php:324
 msgid ""
 "Hmm... it looks like there is already a series with that name. Try "
 "something else"
 msgstr "Hmm... se pare că există deja o serie cu acest nume. Încearcă altceva"
 
-#: orgSeries-admin.php:247
-#: orgSeries-manage.php:257
+#: orgSeries-admin.php:335
+#: orgSeries-manage.php:288
 msgid "Series added."
 msgstr "Serie adăugată."
 
-#: orgSeries-admin.php:361
+#: orgSeries-admin.php:449
 #: orgSeries-taxonomy.php:1053
 msgid "Not part of a series"
 msgstr "Nu face parte dintr-o serie"
 
-#: orgSeries-admin.php:417
+#: orgSeries-admin.php:525
 msgid "New series name"
 msgstr "Numele noii serii"
 
-#: orgSeries-admin.php:425
+#: orgSeries-admin.php:533
 msgid "Search series"
 msgstr "Caută serii"
 
-#: orgSeries-admin.php:443
+#: orgSeries-admin.php:547
+msgid "Load more series"
+msgstr "Încărcați mai multe serii"
+
+#: orgSeries-admin.php:558
 msgid "Series Part:"
 msgstr "Partea Serie:"
 
-#: orgSeries-admin.php:444
+#: orgSeries-admin.php:559
 #: orgSeries-taxonomy.php:1018
 msgid "Series Part"
 msgstr "Partea seriei"
 
-#: orgSeries-admin.php:450
+#: orgSeries-admin.php:565
 msgid "Post title in widget:"
 msgstr "Titlul postării în widget:"
 
-#: orgSeries-admin.php:452
+#: orgSeries-admin.php:567
 msgid ""
 "A short title of this post that will be used in the Series widget. Leave "
 "blank to use the full title."
@@ -4121,44 +4223,44 @@ msgstr ""
 "Un titlu scurt al acestei postări care va fi folosit în widgetul Serie. "
 "Lăsați liber pentru a folosi titlul complet."
 
-#: orgSeries-admin.php:454
+#: orgSeries-admin.php:569
 msgid "Post title in widget"
 msgstr "Titlul postării în widget"
 
-#: orgSeries-admin.php:541
+#: orgSeries-admin.php:656
 #. translators: 1: Series edit URL, 2: Series name for the link title, 3: Series name.
 #, php-format
 msgid "<a href=\"%1$s\" title=\"%2$s\">%3$s</a> (No part number)"
 msgstr "<a href=\"%1$s\" title=\"%2$s\">%3$s</a> (Fără număr de parte)"
 
-#: orgSeries-admin.php:544
+#: orgSeries-admin.php:659
 #. translators: 1: Part number, 2: Total posts, 3: Series edit URL, 4: Series name for the link title, 5: Series name.
 #, php-format
 msgid "<a href=\"%3$s\" title=\"%4$s\">%5$s</a> (Part %1$s of %2$s)"
 msgstr "<a href=\"%3$s\" title=\"%4$s\">%5$s</a> (Partea %1$s din %2$s)"
 
-#: orgSeries-admin.php:549
+#: orgSeries-admin.php:664
 #. translators: 1: Series edit URL, 2: Series name for the link title, 3: Series name.
 #, php-format
 msgid "<a href=\"%1$s\" title=\"%2$s\">%3$s</a>  (No Part Number)"
 msgstr "<a href=\"%1$s\" title=\"%2$s\">%3$s</a>  (Număr de parte lipsă)"
 
-#: orgSeries-admin.php:555
+#: orgSeries-admin.php:670
 #: orgSeries-setup.php:297
 #: orgSeries-taxonomy.php:1012
 #: orgSeries-taxonomy.php:1075
 msgid "No Series"
 msgstr "Fără serie"
 
-#: orgSeries-admin.php:580
+#: orgSeries-admin.php:695
 msgid "View all series"
 msgstr "Vezi toate seriile"
 
-#: orgSeries-admin.php:584
+#: orgSeries-admin.php:699
 msgid "Filter by series"
 msgstr "Filtrează după serie"
 
-#: orgSeries-admin.php:594
+#: orgSeries-admin.php:709
 msgid "Manage All Series"
 msgstr "Gestionează toate seriile"
 
@@ -4176,19 +4278,23 @@ msgstr ""
 msgid "Database error: %s"
 msgstr "Eroare de bază de date: %s"
 
-#: orgSeries-manage.php:125
+#: orgSeries-manage.php:50
+msgid "Move"
+msgstr "Mutați"
+
+#: orgSeries-manage.php:140
 msgid "Order saved."
 msgstr "Ordinea a fost salvată."
 
-#: orgSeries-manage.php:126
+#: orgSeries-manage.php:141
 msgid "The new order could not be saved. Reload the page and try again."
 msgstr "Noua ordine nu a putut fi salvată. Reîncărcați pagina și încercați din nou."
 
-#: orgSeries-manage.php:158
+#: orgSeries-manage.php:172
 msgid "Term Order"
 msgstr "Ordinea termenilor"
 
-#: orgSeries-manage.php:159
+#: orgSeries-manage.php:173
 msgid ""
 "To reposition an item, drag and drop the row by \"clicking and holding\" it "
 "anywhere and moving it to its new position."
@@ -4196,7 +4302,7 @@ msgstr ""
 "Pentru a repoziționa un element, trage și lasă rândul prin \"clic și "
 "menținere\" oriunde și mută-l în noua sa poziție."
 
-#: orgSeries-manage.php:160
+#: orgSeries-manage.php:174
 msgid ""
 "You can also use the \"Move up\" and \"Move down\" buttons in each row. "
 "They work with the keyboard and save the new order straight away."
@@ -4205,32 +4311,32 @@ msgstr ""
 "din fiecare rând. Acestea funcționează cu tastatura și salvează noua ordine "
 "imediat."
 
-#: orgSeries-manage.php:258
-#: orgSeries-manage.php:262
+#: orgSeries-manage.php:289
+#: orgSeries-manage.php:293
 msgid "Series deleted."
 msgstr "Serie ștearsă."
 
-#: orgSeries-manage.php:259
+#: orgSeries-manage.php:290
 msgid "Series updated."
 msgstr "Serie actualizată."
 
-#: orgSeries-manage.php:260
+#: orgSeries-manage.php:291
 msgid "Series not added."
 msgstr "Serie neadăugată."
 
-#: orgSeries-manage.php:261
+#: orgSeries-manage.php:292
 msgid "Series not updated."
 msgstr "Serie neactualizată."
 
-#: orgSeries-manage.php:336
+#: orgSeries-manage.php:367
 msgid "Posts"
 msgstr "Postări"
 
-#: orgSeries-manage.php:338, fuzzy
+#: orgSeries-manage.php:369, fuzzy
 msgid "ID"
 msgstr "ID"
 
-#: orgSeries-manage.php:377
+#: orgSeries-manage.php:408
 msgid ""
 "Terms are usually ordered alphabetically, but you can choose your own order "
 "by entering a number (1 for first, etc.) in this field."
@@ -4238,15 +4344,15 @@ msgstr ""
 "Termele sunt de obicei ordonate alfabetic, dar poți alege propria ordine "
 "introducând un număr (1 pentru primul, etc.) în acest câmp."
 
-#: orgSeries-manage.php:384
+#: orgSeries-manage.php:415
 msgid "Current series featured image:"
 msgstr "Imaginea de prezentare a seriei curente:"
 
-#: orgSeries-manage.php:391
+#: orgSeries-manage.php:422
 msgid "No featured image currently"
 msgstr "Nu există imagine de prezentare în prezent"
 
-#: orgSeries-manage.php:401
+#: orgSeries-manage.php:432
 msgid ""
 "Delete image? (note: there will not be an image associated with this series "
 "if you select this)"
@@ -4254,35 +4360,35 @@ msgstr ""
 "Șterge imaginea? (notă: nu va exista o imagine asociată cu această serie "
 "dacă selectezi acest lucru)"
 
-#: orgSeries-manage.php:406
+#: orgSeries-manage.php:437
 msgid "Series featured image upload:"
 msgstr "Încărcare imagine de prezentare a seriei:"
 
-#: orgSeries-manage.php:410
+#: orgSeries-manage.php:441
 msgid "Upload a featured image for the series."
 msgstr "Încărcați o imagine reprezentativă pentru serie."
 
-#: orgSeries-manage.php:425
+#: orgSeries-manage.php:456
 msgid "Invalid form data"
 msgstr "Datele din formular sunt invalide"
 
-#: orgSeries-manage.php:435
+#: orgSeries-manage.php:466
 msgid "Invalid nonce, reload and try again"
 msgstr "Nonce invalid, reîncărcați și încercați din nou"
 
-#: orgSeries-manage.php:444
+#: orgSeries-manage.php:475
 msgid "Invalid taxonomy"
 msgstr "Taxonomie invalidă"
 
-#: orgSeries-manage.php:450
+#: orgSeries-manage.php:481
 msgid "Not enough permission"
 msgstr "Permisiune insuficientă"
 
-#: orgSeries-manage.php:455
+#: orgSeries-manage.php:486
 msgid "Updated successfully"
 msgstr "Actualizat cu succes"
 
-#: orgSeries-manage.php:546
+#: orgSeries-manage.php:653
 msgid "Series order metadata could not be read. No cleanup was authorized."
 msgstr ""
 "Metadatele ordinii seriei nu au putut fi citite. Niciun proces de curățare "
@@ -4382,15 +4488,11 @@ msgstr "Imaginea reprezentativă a seriei"
 msgid "View series: %s"
 msgstr "Vezi seria: %s"
 
-#: orgSeries-utility.php:22
-msgid "(opens in a new tab)"
-msgstr "(se deschide într-un tab nou)"
-
-#: orgSeries-utility.php:52
+#: orgSeries-utility.php:40
 msgid "Available in PublishPress Series Pro"
 msgstr "Disponibil în PublishPress Series Pro"
 
-#: orgSeries-utility.php:508
+#: orgSeries-utility.php:496
 msgid "Auto/None"
 msgstr "Auto/Nimic"
 
@@ -4405,7 +4507,7 @@ msgid "Most Recent Series"
 msgstr "Cele mai recente Serii"
 
 #: orgSeries-widgets.php:81
-#: orgSeries-widgets.php:299
+#: orgSeries-widgets.php:300
 msgid "Title:"
 msgstr "Titlu:"
 
@@ -4425,7 +4527,7 @@ msgid "Hide series with no posts?"
 msgstr "Ascunde seriile fără postări?"
 
 #: orgSeries-widgets.php:94
-#: orgSeries-widgets.php:325
+#: orgSeries-widgets.php:326
 msgid "Order by:"
 msgstr "Ordine după:"
 
@@ -4474,71 +4576,71 @@ msgstr "Folosiți asta pentru a afișa Tabelul de conținut al Seriilor"
 msgid "Select Series"
 msgstr "Selectați Serii"
 
-#: orgSeries-widgets.php:264
+#: orgSeries-widgets.php:265
 msgid "Other posts in series:"
 msgstr "Alte postări în serie:"
 
-#: orgSeries-widgets.php:304
+#: orgSeries-widgets.php:305
 msgid "Show Series Table Of Content"
 msgstr "Afișați Tabelul de Conținut al Seriilor"
 
-#: orgSeries-widgets.php:309
+#: orgSeries-widgets.php:310
 msgid "Show Series Table Of Content as:"
 msgstr "Afișați Tabelul de Conținut al Seriilor ca:"
 
-#: orgSeries-widgets.php:310, fuzzy
+#: orgSeries-widgets.php:311, fuzzy
 msgid "Dropdown:"
 msgstr "Dropdown:"
 
-#: orgSeries-widgets.php:311
+#: orgSeries-widgets.php:312
 msgid "List:"
 msgstr "Listă:"
 
-#: orgSeries-widgets.php:315
+#: orgSeries-widgets.php:316
 msgid "Show post count:"
 msgstr "Afișați numărul de postări:"
 
-#: orgSeries-widgets.php:320
+#: orgSeries-widgets.php:321
 msgid "Hide empty series:"
 msgstr "Ascunde serii goale:"
 
-#: orgSeries-widgets.php:329, fuzzy
+#: orgSeries-widgets.php:330, fuzzy
 msgid "name"
 msgstr "name"
 
-#: orgSeries-widgets.php:330, fuzzy
+#: orgSeries-widgets.php:331, fuzzy
 msgid "count"
 msgstr "count"
 
-#: orgSeries-widgets.php:331, fuzzy
+#: orgSeries-widgets.php:332, fuzzy
 msgid "slug"
 msgstr "slug"
 
-#: orgSeries-widgets.php:332, fuzzy
+#: orgSeries-widgets.php:333, fuzzy
 msgid "series id"
 msgstr "series id"
 
-#: orgSeries-widgets.php:345
+#: orgSeries-widgets.php:346
 msgid "Order:"
 msgstr "Ordine:"
 
-#: orgSeries-widgets.php:363
+#: orgSeries-widgets.php:364
 msgid "Exclude series:"
 msgstr "Excludere serii:"
 
-#: orgSeries-widgets.php:378
+#: orgSeries-widgets.php:379
 msgid "Include series:"
 msgstr "Include serii:"
 
-#: orgSeries-widgets.php:393
+#: orgSeries-widgets.php:394
 msgid "Number of Series:"
 msgstr "Număr de serii:"
 
-#: orgSeries-widgets.php:398, fuzzy
+#: orgSeries-widgets.php:399, fuzzy
 msgid "Offset:"
 msgstr "Offset:"
 
-#: orgSeries-widgets.php:400
+#: orgSeries-widgets.php:401
 msgid ""
 "You can select the offset for the number of series (useful for paging).  No "
 "offset if left blank"
@@ -4546,11 +4648,11 @@ msgstr ""
 "Puteți selecta offset-ul pentru numărul de serii (util pentru paginare). "
 "Fără offset dacă lăsați gol"
 
-#: orgSeries-widgets.php:404
+#: orgSeries-widgets.php:405
 msgid "Search:"
 msgstr "Căutare:"
 
-#: orgSeries-widgets.php:406
+#: orgSeries-widgets.php:407
 msgid ""
 "You can return any series that match this search string (matched against "
 "series names)"
@@ -4558,15 +4660,15 @@ msgstr ""
 "Puteți returna orice serii care se potrivesc cu acest șir de căutare "
 "(comparat cu numele seriilor)"
 
-#: orgSeries-widgets.php:410
+#: orgSeries-widgets.php:411
 msgid "Show other posts in the current series:"
 msgstr "Arată alte postări din seria curentă:"
 
-#: orgSeries-widgets.php:445
+#: orgSeries-widgets.php:446
 msgid "Series widget title:"
 msgstr "Titlul widget-ului de serie:"
 
-#: orgSeries-widgets.php:447
+#: orgSeries-widgets.php:448
 msgid "This text will display above other posts in this series."
 msgstr "Acest text va fi afișat deasupra altor postări din această serie."
 
@@ -4840,22 +4942,22 @@ msgctxt "taxonomy singular name"
 msgid "Series"
 msgstr "Serii"
 
-#: addons/grouping/legacy-includes.php:730
+#: addons/grouping/legacy-includes.php:731
 msgctxt "series grouping column header"
 msgid "Series"
 msgstr "Serii"
 
-#: orgSeries-admin.php:487
+#: orgSeries-admin.php:602
 msgctxt "series meta box title"
 msgid "Series"
 msgstr "Serii"
 
-#: orgSeries-admin.php:512
+#: orgSeries-admin.php:627
 msgctxt "posts list column header"
 msgid "Series"
 msgstr "Serii"
 
-#: orgSeries-admin.php:604
+#: orgSeries-admin.php:719
 msgctxt "dashboard count label"
 msgid "Series"
 msgid_plural "Series"
@@ -4888,12 +4990,12 @@ msgctxt "series list title"
 msgid "Series"
 msgstr "Serii"
 
-#: orgSeries-widgets.php:263
+#: orgSeries-widgets.php:264
 msgctxt "widget title default"
 msgid "Series"
 msgstr "Serii"
 
-#: orgSeries-widgets.php:416
+#: orgSeries-widgets.php:417
 msgctxt "widget section label"
 msgid "Series"
 msgstr "Serii"
