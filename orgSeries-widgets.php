@@ -231,14 +231,14 @@ class orgSeries_widget_seriestoc extends WP_Widget
     {
         global $orgseries;
         $instance = $old_instance;
-        $instance['title'] = wp_strip_all_tags($new_instance['title']);
-        $instance['serieswidget-title'] = wp_strip_all_tags($new_instance['serieswidget-title']);
-        $instance['list-type'] = wp_strip_all_tags($new_instance['list-type']);
+        $instance['title'] = wp_strip_all_tags($new_instance['title'] ?? '');
+        $instance['serieswidget-title'] = wp_strip_all_tags($new_instance['serieswidget-title'] ?? '');
+        $instance['list-type'] = wp_strip_all_tags($new_instance['list-type'] ?? 'list');
         $instance['show-count'] = isset($new_instance['show-count']) ? (int) $new_instance['show-count'] : 0;
         $instance['hide-empty'] = isset($new_instance['hide-empty']) ? (int) $new_instance['hide-empty'] : 0;
         $instance['postlistdisplay-toggle'] = isset($new_instance['postlistdisplay-toggle']) ? (int) $new_instance['postlistdisplay-toggle'] : 0;
         $instance['seriestocdisplay-toggle'] = isset($new_instance['seriestocdisplay-toggle']) ? (int) $new_instance['seriestocdisplay-toggle'] : 0;
-        $instance['series-id'] = (int) $new_instance['series-id'];
+        $instance['series-id'] = (int) ($new_instance['series-id'] ?? 0);
 
 
         $allowed_orderby = ['name', 'count', 'slug', 'term_id'];
