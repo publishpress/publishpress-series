@@ -920,6 +920,13 @@ class PPS_Publisher_Admin
     public function __construct()
     {
         add_action('admin_menu', [$this, 'admin_menu']);
+        add_filter('set_screen_option_pp_series_part_per_page', [$this, 'set_screen_option'], 10, 3);
+        add_filter('set_screen_option_pp_series_publisher_per_page', [$this, 'set_screen_option'], 10, 3);
+    }
+
+    public function set_screen_option($screen_option, $option, $value)
+    {
+        return (int) $value;
     }
 
     /**
