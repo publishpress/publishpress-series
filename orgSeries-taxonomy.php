@@ -856,6 +856,16 @@ function orgseries_set_missing_series_order($object_id, $terms, $tt_ids, $taxono
 
 function series_wp_save_post($post_ID, $post, $update)
 {
+    // Only users allowed to assign Series terms may set a post's series membership from
+    // the request. The Series taxonomy declares assign_terms => manage_publishpress_series
+    // (Administrator/Editor by default); without this gate any user who can edit a post
+    // (e.g. Contributor/Author) could assign or remove protected Series terms and part
+    // numbers on their own posts via a crafted save. Mirrors the MCP path's assign_terms check.
+    $series_taxonomy = get_taxonomy(ppseries_get_series_slug());
+    if ($series_taxonomy && !current_user_can($series_taxonomy->cap->assign_terms)) {
+        return;
+    }
+
     wp_set_post_series($post, $update, $post_ID);
 }
 
