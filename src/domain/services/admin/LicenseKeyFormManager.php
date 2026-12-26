@@ -224,6 +224,12 @@ class LicenseKeyFormManager implements HasHooksInterface
      */
     private function doLicenseKeyRequest($activation = true)
     {
+        // License activation/deactivation is a site-management action; the nonce alone does not
+        // establish authorization. Require the capability before any remote license request.
+        if (! current_user_can('manage_options')) {
+            wp_send_json_error(esc_html__('You do not have permission to manage license keys.', 'organize-series'), 403);
+        }
+
         $state_change = $activation
             ? LicenseKeyRepository::ACTION_LICENSE_KEY_ACTIVATION
             : LicenseKeyRepository::ACTION_LICENSE_KEY_DEACTIVATION;

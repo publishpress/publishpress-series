@@ -39,6 +39,15 @@ add_action('wp_ajax_ppseries_pro_migrate_series_by_ajax', 'ppseries_pro_migrate_
 
 function ppseries_pro_migrate_series_by_ajax()
 {
+    // Migrating series to the new taxonomy is an administrative action. This AJAX endpoint is
+    // registered for any authenticated user, so gate it on the capability before doing anything.
+    // (In this free build the body is an inert stub; the Pro migration handler that performs the
+    // actual work should additionally verify its own nonce.)
+    if (! current_user_can('manage_options')) {
+        wp_send_json_error(esc_html__('You do not have permission to migrate series.', 'organize-series'), 403);
+    }
+
+    $count = 0;
 
     //instantiate response default value
     $response['status'] = 'error';
